@@ -23,8 +23,12 @@ out=${1:?usage: score.sh [--target DIR] OUT_DIR}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# Index: cid -> class (first row per cid over all index files).
-awk -F'\t' 'FNR == 1 { next } !seen[$1]++ { print $1 "\t" $2 }' "$target"/index*.tsv > "$tmp/index"
+# Index: cid -> class (first row per cid over all index files), minus the items listed in
+# out-of-scope.tsv (not Node/npm code or config, so verify-catalogue.sh does not score them either).
+oos=$target/out-of-scope.tsv
+[ -f "$oos" ] || oos=/dev/null
+awk -F'\t' 'FILENAME == ARGV[1] { if (FNR > 1) skip[$1] = 1; next }
+            FNR == 1 { next } !($1 in skip) && !seen[$1]++ { print $1 "\t" $2 }' "$oos" "$target"/index*.tsv > "$tmp/index"
 # Truth: cid, class, half (bad|safe), path relative to target.
 (cd "$target" && find . -type f -path './*/bad/*' -o -type f -path './*/safe/*') | sed 's|^\./||' \
   | awk -F'/' 'NR == FNR { split($0, a, "\t"); cls[a[1]] = a[2]; next }

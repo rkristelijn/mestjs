@@ -50,6 +50,7 @@ artifact server does not support for upload-artifact v4) and in a clean ubuntu:2
 
 Ground truth is the catalogue: every item in `fixtures/catalogue/index*.tsv` has `bad/` files
 (the flaw, in several spellings) and `safe/` files (the correct form and near misses).
+Items in `fixtures/catalogue/out-of-scope.tsv` are skipped, as in `verify-catalogue.sh`.
 Scoring is per file. A scanner fires on a file when it reports at least one finding there.
 
 | | scanner fires | scanner silent |
