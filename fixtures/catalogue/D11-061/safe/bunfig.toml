@@ -1,0 +1,3 @@
+# catalogue D11-061, safe form: bun runs a security scanner on every install.
+[install.security]
+scanner = "@socketsecurity/bun-security-scanner"

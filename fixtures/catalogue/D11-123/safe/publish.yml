@@ -1,0 +1,14 @@
+# catalogue D11-123, safe form: OIDC trusted publishing, no stored token.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm publish --provenance --access public

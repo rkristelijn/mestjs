@@ -1,0 +1,9 @@
+{
+  "name": "example-pkg",
+  "version": "1.0.0",
+  "description": "Replaces the old github:example-org/short-lib dependency with a registry package",
+  "devDependencies": {
+    "short-lib": "npm:short-lib@^3.0.0",
+    "workspace-lib": "workspace:*"
+  }
+}

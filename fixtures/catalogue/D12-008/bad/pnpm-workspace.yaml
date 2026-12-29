@@ -1,0 +1,4 @@
+# catalogue D12-008, bad form. INTENTIONAL (CWE-1357): trust policy turned off.
+packages:
+  - 'packages/*'
+trustPolicy: off

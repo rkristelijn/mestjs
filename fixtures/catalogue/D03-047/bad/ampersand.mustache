@@ -1,0 +1,6 @@
+{{! catalogue D03-047, bad form. INTENTIONAL (CWE-79): ampersand tag prints unescaped. }}
+<ul>
+  {{#items}}
+  <li>{{& name}}</li>
+  {{/items}}
+</ul>

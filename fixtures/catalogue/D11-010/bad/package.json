@@ -1,0 +1,9 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "dependencies": { "express": "^4.19.0" },
+  "overrides": {
+    "qs": "npm:evil-qs@1.0.0",
+    "minimist": "file:../vendor/minimist"
+  }
+}

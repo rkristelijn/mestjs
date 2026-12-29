@@ -1,0 +1,9 @@
+# catalogue D11-038, safe form: npm ci treats the lockfile as read-only.
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test

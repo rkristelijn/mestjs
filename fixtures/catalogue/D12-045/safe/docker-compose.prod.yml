@@ -1,0 +1,8 @@
+# catalogue D12-045, safe form: prod compose sets production.
+services:
+  api:
+    image: registry.example.invalid/api:1.0
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"

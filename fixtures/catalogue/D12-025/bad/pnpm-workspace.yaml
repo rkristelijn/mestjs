@@ -1,0 +1,4 @@
+# catalogue D12-025, bad form. INTENTIONAL (CWE-829): exotic transitive deps allowed.
+packages:
+  - 'packages/*'
+blockExoticSubdeps: false

@@ -1,0 +1,7 @@
+# catalogue D10-153, bad form. INTENTIONAL (CWE-1127): hooks cover only whitespace, no misconfig scan.
+repos:
+  - repo: https://example.invalid/pre-commit-hooks
+    rev: v4.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer

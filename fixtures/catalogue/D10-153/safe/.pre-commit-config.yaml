@@ -1,0 +1,6 @@
+# catalogue D10-153, safe form: hadolint runs as a pre-commit hook.
+repos:
+  - repo: https://example.invalid/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint

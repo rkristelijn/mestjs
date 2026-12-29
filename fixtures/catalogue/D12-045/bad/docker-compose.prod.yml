@@ -1,0 +1,8 @@
+# catalogue D12-045, bad form. INTENTIONAL (CWE-16): prod compose sets development.
+services:
+  api:
+    image: registry.example.invalid/api:1.0
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "3000:3000"

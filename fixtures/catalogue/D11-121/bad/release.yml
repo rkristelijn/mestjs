@@ -1,0 +1,12 @@
+# catalogue D11-121, bad form. INTENTIONAL (CWE-798): long-lived NPM_TOKEN in publish.
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

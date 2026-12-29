@@ -22,15 +22,20 @@
 
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app/app.module';
 import { initDb } from './app/db/database';
 import { LeakyExceptionFilter } from './app/leaky-exception.filter';
 
 async function bootstrap() {
   initDb();
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const globalPrefix = 'api';
   app.setGlobalPrefix(globalPrefix);
+  // @id MEST-VULN-NODESEC-BODYLIMIT
+  // INTENTIONAL (CWE-770): JSON bodies up to 500 MB are buffered and parsed in
+  // memory on a single thread. The framework default is 100 KB.
+  app.useBodyParser('json', { limit: '500mb' });
   // INTENTIONAL (MEST-NEST-004): global filter that leaks stack traces.
   app.useGlobalFilters(new LeakyExceptionFilter());
   // INTENTIONAL (MEST-NEST-002): ValidationPipe with no whitelist — extra body

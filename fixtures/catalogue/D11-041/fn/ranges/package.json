@@ -1,0 +1,5 @@
+{
+  "name": "mestjs-ranges",
+  "private": true,
+  "dependencies": { "express": ">=4", "jsonwebtoken": "~9.0.0" }
+}

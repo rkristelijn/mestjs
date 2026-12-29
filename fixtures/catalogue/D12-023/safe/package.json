@@ -1,0 +1,9 @@
+{
+  "name": "example-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "left-lib": "^1.2.0",
+    "tar-lib": "~1.0.0",
+    "git-lib": "2.3.4"
+  }
+}

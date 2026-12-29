@@ -1,0 +1,7 @@
+# catalogue D11-056, safe form: strict builds on, unreviewed builds are ignored.
+packages:
+  - "apps/*"
+strictDepBuilds: true
+ignoredBuiltDependencies:
+  - core-js
+  - sharp

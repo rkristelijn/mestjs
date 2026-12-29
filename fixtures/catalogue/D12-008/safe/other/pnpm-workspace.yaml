@@ -1,0 +1,6 @@
+# catalogue D12-008, safe form: no-downgrade with one reviewed exception.
+packages:
+  - 'apps/*'
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - 'example-legacy-lib@1.2.3'

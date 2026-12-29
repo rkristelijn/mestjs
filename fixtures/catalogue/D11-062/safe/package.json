@@ -1,0 +1,9 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "npx --no --offline eslint .",
+    "format": "npx prettier@3.3.3 --check ."
+  },
+  "devDependencies": { "eslint": "^9.0.0" }
+}

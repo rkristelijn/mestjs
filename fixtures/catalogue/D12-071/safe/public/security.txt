@@ -1,0 +1,4 @@
+# catalogue D12-071, safe form: Contact present and Expires in the future.
+Contact: mailto:security@example.invalid
+Expires: 2099-12-31T23:59:59.000Z
+Policy: https://example.invalid/security-policy

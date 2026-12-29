@@ -1,0 +1,6 @@
+# catalogue D12-007, safe form: registry signatures verified after install.
+build:
+  script:
+    - npm ci
+    - npm audit signatures
+    - npm run build

@@ -1,0 +1,7 @@
+# catalogue D09-101, safe form: separate read-write and admin accounts.
+services:
+  api:
+    image: example.invalid/api:1
+    environment:
+      DB_USER: app_rw
+      DB_PASSWORD: ${DB_PASSWORD}

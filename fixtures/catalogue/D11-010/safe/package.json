@@ -1,0 +1,9 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "dependencies": { "express": "^4.19.0" },
+  "overrides": {
+    "qs": "^6.11.2",
+    "minimist": ">=1.2.6"
+  }
+}

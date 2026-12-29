@@ -1,0 +1,13 @@
+# catalogue D12-014, safe form: CycloneDX SBOM generated and stored as artifact.
+stages: [build, release]
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+sbom:
+  stage: release
+  script:
+    - npm sbom --sbom-format cyclonedx --omit=dev > sbom.cdx.json
+  artifacts:
+    paths: [sbom.cdx.json]

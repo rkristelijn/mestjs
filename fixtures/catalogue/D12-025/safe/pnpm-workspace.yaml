@@ -1,0 +1,4 @@
+# catalogue D12-025, safe form: exotic transitive deps blocked.
+packages:
+  - 'packages/*'
+blockExoticSubdeps: true

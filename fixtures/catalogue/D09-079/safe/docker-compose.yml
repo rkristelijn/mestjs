@@ -1,0 +1,11 @@
+# catalogue D09-079, safe form: only the proxy is public, app bound to loopback.
+services:
+  proxy:
+    image: nginx:1.27
+    ports:
+      - "80:80"
+      - "443:443"
+  api:
+    image: example.invalid/api:1
+    ports:
+      - "127.0.0.1:8000:8000"

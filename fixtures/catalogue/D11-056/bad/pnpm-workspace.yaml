@@ -1,0 +1,4 @@
+# catalogue D11-056, bad form. INTENTIONAL (CWE-829): all build scripts allowed.
+packages:
+  - "apps/*"
+dangerouslyAllowAllBuilds: true

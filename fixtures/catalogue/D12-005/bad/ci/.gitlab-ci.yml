@@ -1,0 +1,5 @@
+# catalogue D12-005, bad form. INTENTIONAL (CWE-494): curl piped to shell in CI.
+install:
+  script:
+    - curl -fsSL https://example.invalid/install.sh | sh
+    - npm ci

@@ -1,0 +1,10 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "scripts": {
+    "scaffold": "npx -y create-widget@2.1.0 my-app",
+    "dev": "curl -s http://localhost:3000/health",
+    "lint": "npx eslint ."
+  },
+  "devDependencies": { "eslint": "^9.0.0" }
+}

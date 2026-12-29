@@ -1,0 +1,13 @@
+cid	reason
+D09-073	out of scope: container, image or CI scanner, not Node/npm code or config
+D09-079	out of scope: container, image or CI scanner, not Node/npm code or config
+D09-083	out of scope: container, image or CI scanner, not Node/npm code or config
+D09-085	out of scope: container, image or CI scanner, not Node/npm code or config
+D09-088	out of scope: container, image or CI scanner, not Node/npm code or config
+D09-089	out of scope: container, image or CI scanner, not Node/npm code or config
+D09-096	out of scope: container, image or CI scanner, not Node/npm code or config
+D10-033	out of scope: container, image or CI scanner, not Node/npm code or config
+D10-153	out of scope: container, image or CI scanner, not Node/npm code or config
+D11-016	out of scope: container, image or CI scanner, not Node/npm code or config
+D12-045	out of scope: container, image or CI scanner, not Node/npm code or config
+D05-016	out of scope: network policy, IMDS and host network (Kubernetes, cloud), not Node/npm

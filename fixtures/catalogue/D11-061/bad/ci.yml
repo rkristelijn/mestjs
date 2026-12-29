@@ -1,0 +1,9 @@
+# catalogue D11-061, bad form. INTENTIONAL (CWE-829): plain install without scanner.
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install
+      - run: npm run build

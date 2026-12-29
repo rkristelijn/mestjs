@@ -1,0 +1,10 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "repository": "git://github.com/example/demo.git",
+  "bugs": { "url": "git://github.com/example/demo/issues" },
+  "scripts": {
+    "health": "curl -s http://localhost:3000/health",
+    "fetch": "curl -o data.tgz https://files.example.invalid/data.tgz"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "mestjs-caret",
+  "private": true,
+  "dependencies": { "express": "^5.1.0", "zod": "^4.1.0" }
+}

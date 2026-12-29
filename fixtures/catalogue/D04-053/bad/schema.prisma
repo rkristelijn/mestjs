@@ -1,0 +1,6 @@
+// catalogue D04-053, bad form. INTENTIONAL (CWE-639): sequential public id.
+model Ticket {
+  id        Int      @id @default(autoincrement())
+  title     String
+  createdAt DateTime @default(now())
+}

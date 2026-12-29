@@ -1,0 +1,7 @@
+# catalogue D11-004, bad form. INTENTIONAL (CWE-1104): pipeline has no audit step.
+stages: [build, test]
+build:
+  stage: build
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm build

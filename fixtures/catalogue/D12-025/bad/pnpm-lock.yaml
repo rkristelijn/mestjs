@@ -1,0 +1,7 @@
+# catalogue D12-025, bad form. INTENTIONAL (CWE-829): transitive tarball URL resolution.
+lockfileVersion: '9.0'
+packages:
+  sub-lib@1.0.0:
+    resolution: {tarball: https://example.invalid/sub-lib-1.0.0.tgz}
+  other-lib@1.0.0:
+    resolution: {type: git, repo: https://example.invalid/other-lib.git, commit: 0000000000000000000000000000000000000000}

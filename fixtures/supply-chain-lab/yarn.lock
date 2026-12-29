@@ -1,0 +1,2 @@
+# yarn lockfile v1
+# INTENTIONAL (CWE-829): a second lockfile next to package-lock.json, two sources of truth

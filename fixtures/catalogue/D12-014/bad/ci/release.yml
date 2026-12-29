@@ -1,0 +1,12 @@
+# catalogue D12-014, bad form. INTENTIONAL (CWE-1357): release assets without SBOM.
+name: release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run build
+      - run: tar czf dist.tgz dist

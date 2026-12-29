@@ -1,0 +1,7 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "dependencies": {
+    "left-pad": "git://github.com/example/left-pad.git#v1.0.0"
+  }
+}

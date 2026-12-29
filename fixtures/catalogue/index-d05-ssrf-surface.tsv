@@ -1,0 +1,15 @@
+cid	class	cwe	title	expect
+D05-064	C45	CWE-200	Management and debug endpoints not exposed	KEUR-NODE-280 KEUR-NODE-281
+D05-008	C24	CWE-918	HTTP clients do not follow redirects, no raw relay	KEUR-NODE-282
+D05-016	C24	CWE-918	Egress deny-by-default and metadata hardening	-
+D05-062	C45	CWE-489	Demo, test and sample routes and files removed	KEUR-NODE-283
+D05-051	C41	CWE-942	CORS methods, headers, max-age and expose narrow	WEB-SEC-280
+D05-068	C45	CWE-538	No .git directory in artifacts or served	KEUR-NODE-288
+D05-095	C84	CWE-770	GraphQL batching and aliases limited	KEUR-NODE-290
+D05-065	C45	CWE-200	API documentation endpoints protected	KEUR-NODE-289
+D05-063	C45	CWE-1059	Old API versions and legacy routes not reachable	KEUR-NODE-284
+D05-003	C24	CWE-918	GraphQL resolver args not used as request URL	KEUR-NODE-285
+D05-018	C24	CWE-918	Request data not passed to Puppeteer	KEUR-NODE-286
+D05-024	C24	CWE-918	Request data not passed to PhantomJS	KEUR-NODE-286
+D05-026	C24	CWE-918	Request data not passed to wkhtmltoimage	KEUR-NODE-287
+D05-028	C24	CWE-918	Request data not passed to wkhtmltopdf	KEUR-NODE-287

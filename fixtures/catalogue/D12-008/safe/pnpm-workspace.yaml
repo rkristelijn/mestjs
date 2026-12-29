@@ -1,0 +1,4 @@
+# catalogue D12-008, safe form: no-downgrade trust policy enforced.
+packages:
+  - 'packages/*'
+trustPolicy: no-downgrade

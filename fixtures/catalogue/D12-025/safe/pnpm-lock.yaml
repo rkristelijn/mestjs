@@ -1,0 +1,7 @@
+# catalogue D12-025, safe form: registry resolutions with integrity only.
+lockfileVersion: '9.0'
+packages:
+  sub-lib@1.0.0:
+    resolution: {integrity: sha512-PLACEHOLDER}
+  other-lib@1.0.0:
+    resolution: {integrity: sha512-PLACEHOLDER2}

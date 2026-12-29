@@ -1,0 +1,10 @@
+# catalogue D09-079, bad form. INTENTIONAL (CWE-668): app ports published on all interfaces.
+services:
+  api:
+    image: example.invalid/api:1
+    ports:
+      - "8000:8000"
+  db:
+    image: mongo:7
+    ports:
+      - "0.0.0.0:27017:27017"

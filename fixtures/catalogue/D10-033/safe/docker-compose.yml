@@ -1,0 +1,10 @@
+# catalogue D10-033, safe form: memory, cpu and pid limits, bounded restarts.
+services:
+  api:
+    image: example.invalid/api:1.0
+    restart: on-failure:5
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    environment:
+      NODE_OPTIONS: --max-old-space-size=384

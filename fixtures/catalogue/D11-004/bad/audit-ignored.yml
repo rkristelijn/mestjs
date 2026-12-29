@@ -1,0 +1,9 @@
+# catalogue D11-004, bad form. INTENTIONAL (CWE-1104): audit result is discarded.
+on: [push]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm audit || true

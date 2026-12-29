@@ -1,0 +1,12 @@
+# catalogue D10-153, safe form: hadolint and trivy config scan Dockerfile and k8s yaml.
+stages: [lint]
+hadolint:
+  stage: lint
+  image: hadolint/hadolint:latest-debian
+  script:
+    - hadolint Dockerfile
+trivy-config:
+  stage: lint
+  image: aquasec/trivy
+  script:
+    - trivy config --exit-code 1 .

@@ -1,0 +1,4 @@
+{
+  "name": "app-dev",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22"
+}

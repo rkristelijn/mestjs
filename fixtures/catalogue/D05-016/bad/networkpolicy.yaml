@@ -1,0 +1,11 @@
+# catalogue D05-016, bad form. INTENTIONAL (CWE-918): egress open to any destination.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-all-egress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - {}

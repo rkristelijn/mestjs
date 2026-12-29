@@ -1,0 +1,12 @@
+name: pr
+# INTENTIONAL (CICD-SEC-010, CWE-829): pull_request_target runs with a privileged token
+on: pull_request_target
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # INTENTIONAL (SCA-022, CWE-829): checks out and runs the untrusted pull request head
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm install && npm test

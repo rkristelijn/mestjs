@@ -1,0 +1,5 @@
+test:
+  image: node:24
+  script:
+    - npm ci
+    - npm test

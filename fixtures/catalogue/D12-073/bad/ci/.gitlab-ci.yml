@@ -1,0 +1,5 @@
+# catalogue D12-073, bad form. INTENTIONAL (CWE-1357): test-only pipeline, no scorecard.
+test:
+  script:
+    - npm ci
+    - npm test

@@ -1,0 +1,5 @@
+# catalogue D09-085, safe form: image scanned in CI with trivy.
+image-scan:
+  stage: test
+  script:
+    - trivy image --exit-code 1 --severity HIGH,CRITICAL registry.example.invalid/app:$CI_COMMIT_SHA

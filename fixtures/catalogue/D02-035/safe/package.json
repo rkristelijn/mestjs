@@ -1,0 +1,7 @@
+{
+  "name": "demo-api",
+  "scripts": {
+    "start": "node --disable-proto=delete dist/main.js",
+    "start:prod": "NODE_ENV=production node --disable-proto=throw dist/main.js"
+  }
+}

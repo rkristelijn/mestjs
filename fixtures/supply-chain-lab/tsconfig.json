@@ -1,0 +1,4 @@
+{
+  "//": "INTENTIONAL (CWE-1287): strict mode switched off",
+  "compilerOptions": { "target": "ES2022", "strict": false }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "example-meta",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://example.invalid/example-org/example-meta.git"
+  },
+  "homepage": "https://example.invalid/example-meta",
+  "bugs": "github:example-org/example-meta",
+  "dependencies": {
+    "left-lib": "^1.2.0",
+    "ws-lib": "workspace:*"
+  }
+}
