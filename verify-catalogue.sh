@@ -49,10 +49,19 @@ command -v jq >/dev/null || { echo "jq is required" >&2; exit 1; }
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 # findings: "F<TAB>cid<TAB>half<TAB>file<TAB>rule<TAB>category"
-# with KEUR_RULES set, load ONLY that tree (an empty KEUR_HOME stops the built-in rules from
+# if KEUR_RULES is set, load ONLY that tree (an empty KEUR_HOME stops the built-in rules from
 # loading a second time); without it, the build's own rules
 if [[ -n "${KEUR_RULES:-}" ]]; then mkdir -p "$tmp/nohome"; run_home="$tmp/nohome"; else run_home="$KEUR"; fi
-KEUR_HOME="$run_home" KEUR_RULES_DIRS="$RULES" "$BIN" --dir "$ROOT" 2>/dev/null |
+# Every <cid>/bad and <cid>/safe folder is scanned as a project of its own, so project-scope
+# counter-evidence (refute, ADR-081) in one item cannot silence another item. package.json of
+# the corpus goes first in each run: keur derives facts (requires:) from the first file's folder.
+if [[ ${#ONLY[@]} -gt 0 ]]; then
+  ( cd "$ROOT" && for c in "${ONLY[@]}"; do for h in bad safe; do [[ -d "$c/$h" ]] && printf '%s\n' "$c/$h"; done; done ) > "$tmp/halves"
+else
+  ( cd "$ROOT" && for d in */bad */safe; do [[ -d "$d" ]] && printf '%s\n' "$d"; done ) > "$tmp/halves"
+fi
+export KEUR_HOME="$run_home" KEUR_RULES_DIRS="$RULES" BIN ROOT
+xargs -P 8 -I{} bash -c 'cd "$ROOT" && files=$(find "{}" -type f | sort) && [[ -n "$files" ]] && "$BIN" --files package.json $files 2>/dev/null || true' < "$tmp/halves" |
   jq -r 'select(.file != null) | (.file | split("/")) as $p
          | select(($p | length) >= 3 and ($p[1] == "bad" or $p[1] == "safe"))
          | ["F", $p[0], $p[1], ($p[2:] | join("/")), .rule, (.category // "")] | @tsv' 2>/dev/null |
