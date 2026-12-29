@@ -1,0 +1,5 @@
+cid	class	cwe	title	expect
+EX-SEC-020	C07	CWE-79	Request data written into an HTML response with res.send/write/end	EX-SEC-020
+EX-SEC-021	C06	CWE-22	res.sendFile/download/render with a request-derived path	EX-SEC-021
+KEUR-NODE-014	C33	CWE-1188	Secret or key falls back to an empty string when the variable is unset	KEUR-NODE-014
+KEUR-NODE-015	C28	CWE-916	Password hashed with a fast hash (SHA-2) instead of a password hash	KEUR-NODE-015
