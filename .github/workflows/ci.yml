@@ -24,8 +24,8 @@ jobs:
         with:
           version: 10
 
-      - name: Install api/Nx deps (npm, legacy peer deps)
-        run: npm install --legacy-peer-deps
+      - name: Install api/Nx deps (pnpm, root lockfile)
+        run: pnpm install --frozen-lockfile
 
       - name: Build api
         run: npx nx build api
@@ -50,7 +50,7 @@ jobs:
         with:
           node-version: 24
       - name: Install deps
-        run: npm install --legacy-peer-deps
+        run: pnpm install --frozen-lockfile
       - name: Lint (Nx)
         run: npx nx run-many -t lint --all
         continue-on-error: true
@@ -122,7 +122,7 @@ jobs:
           version: 10
 
       - name: Install api deps
-        run: npm install --legacy-peer-deps
+        run: pnpm install --frozen-lockfile
       - name: Install web deps
         working-directory: apps/shop-shell
         run: pnpm install --no-frozen-lockfile
