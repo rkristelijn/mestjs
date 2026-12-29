@@ -26,7 +26,9 @@ env:
 
 jobs:
   keur:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04, not ubuntu-latest (26.04): the keur v0.2.0 binary links libre2.so.10, which
+    # 26.04 no longer ships. Releases from v0.3.0 are static and run on any runner.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
