@@ -75,7 +75,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pipx install njsscan==1.0.1
+      # njsscan runs its Node.js rules through semgrep; with a newer semgrep they silently find
+      # nothing (only the template rules remain). Pin the semgrep version measured locally.
+      - run: pipx install njsscan==1.0.1 && pipx inject --force njsscan semgrep==1.172.0
       - run: mkdir -p bench/out && bash bench/adapters/njsscan.sh "$TARGET" > bench/out/njsscan.tsv && test -s bench/out/njsscan.tsv
       - uses: actions/upload-artifact@v4
         with: { name: bench-njsscan, path: bench/out/njsscan.tsv }
