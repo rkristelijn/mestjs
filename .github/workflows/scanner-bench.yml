@@ -26,7 +26,9 @@ env:
 
 jobs:
   keur:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04, not ubuntu-latest (26.04): the keur v0.2.0 binary links libre2.so.10, which
+    # 26.04 no longer ships. Releases from v0.3.0 are static and run on any runner.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +75,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pipx install njsscan==1.0.1
+      # njsscan runs its Node.js rules through semgrep; with a newer semgrep they silently find
+      # nothing (only the template rules remain). Pin the semgrep version measured locally.
+      - run: pipx install njsscan==1.0.1 && pipx inject --force njsscan semgrep==1.172.0
       - run: mkdir -p bench/out && bash bench/adapters/njsscan.sh "$TARGET" > bench/out/njsscan.tsv && test -s bench/out/njsscan.tsv
       - uses: actions/upload-artifact@v4
         with: { name: bench-njsscan, path: bench/out/njsscan.tsv }
