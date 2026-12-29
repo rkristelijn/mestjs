@@ -1,0 +1,66 @@
+class_id	name	cwe	owasp2021	group	match	owner
+C02	NoSQL injection	CWE-943	A03	injection	nosql|mongo|\$where	code-scan
+C01	SQL injection	CWE-89	A03	injection	sql.?inj|sqli|sql.?(query|statement|string|concat|raw)|raw.?sql|queryraw|sqlite	code-scan
+C03	OS command injection	CWE-78	A03	injection	command.?inj|os.?command|child.?process|shell.?inj|exec\(|spawn|subprocess|shell=true|popen|\bsystem\(	code-scan
+C05	Dynamic require or import of user input	CWE-98	A03	injection	dynamic.?require|non.?literal.?require|dynamic.?import|\brfi\b|remote.?file.?incl|unsafe-dynamic-require	code-scan
+C04	Code injection (eval, new Function)	CWE-95	A03	injection	eval|new.?function|code.?inj|dynamic.?code|implied.?eval|no-new-func	code-scan
+C06	Path traversal and arbitrary file access	CWE-22	A01	injection	path.?traversal|directory.?traversal|path.?join|non.?literal.?fs|arbitrary.?file|zip.?slip|\blfi\b|file.?inclusion|tar.?slip	code-scan
+C08	Server-side template injection	CWE-1336	A03	injection	ssti|template.?inj|server.?side.?template	code-scan
+C07	Cross-site scripting	CWE-79	A03	injection	xss|cross.?site.?script|innerhtml|dangerouslysetinnerhtml|document\.write|unsanitized|v-html|html.?inj|unsanitized-property|javascript.?uri|base.?tag	code-scan
+C09	Prototype pollution	CWE-1321	A08	injection	prototype|__proto__|pollut	code-scan
+C10	Mass assignment	CWE-915	A01	injection	mass.?assign|overposting	code-scan
+C11	Unsafe deserialization	CWE-502	A08	injection	deserial|unserialize|pickle|yaml\.load|node-serialize|marshal|unsafe.?load	code-scan
+C12	Log, header and SSE injection (CRLF)	CWE-93	A03	injection	log.?inj|crlf|header.?inj|response.?split|sse.?inj|newline.?inj	code-scan
+C13	ReDoS (regular expression denial of service)	CWE-1333	A05	dos	redos|regex.*(dos|denial)|unsafe.?regex|catastrophic|non.?literal.?regexp|evil.?regex	code-scan
+C14	HTTP parameter pollution	CWE-235	A03	injection	parameter.?pollution|\bhpp\b	code-scan
+C21	Missing function-level access control	CWE-285	A01	access	admin.?route|unguarded|function.?level|missing.?auth|no.?auth|useguards|unauthenticated|missing.?access|privilege.?esc|role.?check|broken.?access.?control	code-scan
+C20	Insecure direct object reference	CWE-639	A01	access	idor|insecure.?direct|object.?level|bola|owner.?check	code-scan
+C22	Cross-site request forgery	CWE-352	A01	access	csrf|xsrf	code-scan
+C23	Open redirect	CWE-601	A01	access	open.?redirect|unvalidated.?redirect|redirect.*(user|query|url)|navigation.*scheme|scheme.?check	code-scan
+C24	Server-side request forgery	CWE-918	A10	access	ssrf|server.?side.?request|user.?supplied.?url|request.?forgery|no-ssrf	code-scan
+C76	Framework authorization bypass via path normalization	CWE-290	A01	access	normaliz|path.?bypass|url.?based.?guard|raw.?request.?url|authorization.?decision	code-scan
+C26	JWT and token misuse	CWE-347	A07	auth	jwt|jsonwebtoken|alg.?none|ignoreexpiration|token.?(verify|decode|expir)	code-scan
+C25	Session management (fixation, cookie flags, stores)	CWE-384	A07	auth	session(?!storage)|cookie|httponly|samesite|(?<!in)secure.?flag|fixation	code-scan
+C27	Brute force, rate limiting and user enumeration	CWE-307	A07	auth	brute|rate.?limit|lockout|enumerat|throttl|account.?lock	code-scan
+C28	Weak password storage	CWE-916	A02	crypto	password.*(hash|storage|plaintext|md5|weak)|md5.*password|plaintext.?password|bcrypt|pbkdf2|unsalted|md5-used-as-password	code-scan
+C29	Insecure randomness	CWE-338	A02	crypto	math\.random|insecure.?random|weak.?random|predictable|pseudo.?random|random-crypto	code-scan
+C31	Timing attack on secret comparison	CWE-208	A02	crypto	timing|constant.?time|timingsafe	code-scan
+C42	TLS certificate verification disabled	CWE-295	A02	crypto	reject.?unauthorized|tls.*verif|verify.?(false|none)|certificate.?valid|insecure.?tls|ssl.?verify|node_tls_reject|host.?key|ssl.?verif|--insecure|verification.?disabled|insecure.?flag	hardening
+C30	Weak cryptographic algorithm or mode	CWE-327	A02	crypto	md5|sha-?1\b|\becb\b|static.?iv|weak.?(hash|crypto|cipher)|\bdes\b|rc4|insecure.?(hash|crypto)|createcipher|hardcoded.?iv|crypto	code-scan
+C34	Sensitive data in logs	CWE-532	A09	data	log.*(password|token|secret|credential|sensitive)|(password|token).*logged|console\.log.*(token|password)|sensitive.*log	code-scan
+C33	Hardcoded secrets and committed credentials	CWE-798	A02	data	secret|credential|hardcoded.*(secret|password|cred|key|token|api)|api.?key|private.?key|gitleaks|aws.?(access|secret)|generic-api|\.env|password	code-scan
+C32	Sensitive data exposure (cleartext, PII, token in URL)	CWE-200	A02	data	plaintext|cleartext|https.?only|sensitive.?data|\bpii\b|personal.?data|unencrypted|http://|ssl|tls|plain.?http|http.?url	code-scan
+C72	Secrets exposed to the client bundle	CWE-200	A02	data	next_public|public.?env|client.?bundle|exposed.?to.?client|vite_|env.?prefix|browser.?bundle	hardening
+C35	Verbose errors and information disclosure	CWE-209	A05	config	stack.?trace|verbose.?error|error.?(leak|disclosure)|information.?(leak|disclosure|exposure)|debug.?(mode|true)|exception.?filter|powered-by|source.?map	code-scan
+C41	CORS misconfiguration	CWE-942	A05	config	cors	code-scan
+C40	Missing security headers (helmet, CSP, HSTS)	CWE-693	A05	config	helmet|security.?header|\bcsp\b|content.?security|x-frame|hsts|nosniff|referrer.?policy|permissions.?policy|clickjack|response.?header|insecure.?server	hardening
+C43	Resource exhaustion, request limits and event loop	CWE-400	A05	dos	body.?(size|limit|parser)|payload.?limit|request.?(size|budget|limit)|resource.?exhaust|denial.?of.?service|event.?loop|toobusy|unbounded|memory.?leak|\bdos\b|without.?timeout|no.?timeout|client.*timeout	code-scan
+C44	Race conditions and file permissions	CWE-367	A01	config	toctou|race.?cond|world.?writable|chmod|0o777|file.?permission|umask|insecure.?temp|temp.?file|data-in-temp	code-scan
+C45	Unnecessary routes and attack surface	CWE-1059	A05	config	unused.?route|auto.?generated|debug.?endpoint|actuator|introspection|unnecessary|directory.?listing|serveindex|0\.0\.0\.0	code-scan
+C46	Container and image hardening	CWE-250	A05	config	dockerfile|docker|container|user.?root|missing.?user|healthcheck|run as root|latest.?tag|kubernetes|\bk8s\b|\biac\b	hardening
+C47	postMessage without origin validation	CWE-346	A07	config	postmessage|event\.origin|origin.?validation	code-scan
+C48	Error handling (unhandled, swallowed, floating promises)	CWE-755	A05	quality	uncaught|unhandled|empty.?catch|swallow|floating.?promise|no-floating|catch.?(all|empty)|throw.?literal|listener.?leak	code-scan
+C49	Node.js permission model and runtime least privilege	CWE-250	A05	config	--permission|permission.?model|allow-fs	hardening
+C50	Security logging and monitoring	CWE-778	A09	data	audit.?log|security.?log|logging.*(missing|absent)|monitor|structured.?log	code-scan
+C71	Input validation at trust boundaries	CWE-20	A03	injection	input.?valid|schema.?valid|zod|class-validator|unvalidated|trust.?boundary|without.?(input.?)?validation|missing.?validation|sanitiz	code-scan
+C73	Type safety and strict mode (any, ts-ignore, casts)	CWE-1287	A04	quality	\bany\b|@ts-ignore|@ts-nocheck|strict|unchecked.?cast|non-null.?assert|type.?safety|noimplicitany|no-explicit-any	hardening
+C75	Static analysis and security linting in place	CWE-0	A04	quality	eslint-plugin|security.?lint|sast	hardening
+C60	Known vulnerable dependencies	CWE-1395	A06	supply-chain	vulnerab.*(depend|package|librar|version|component)|\bcve\b|known.?vuln|npm.?audit|outdated|\bosv\b|advisory|retire\.?js|dependency.?check	typescript-audit
+C67	End-of-life, deprecated and unsupported components	CWE-1104	A06	supply-chain	end.?of.?life|\beol\b|deprecated|unsupported|abandon|unmaintained	hardening
+C61	Lockfile and reproducible installs	CWE-829	A08	supply-chain	lock.?file|npm ci|frozen|package-lock|integrity|unpinned|floating.?version|version.?range|wildcard.?version|pin(ned)?.*(version|dep)	hardening
+C62	Malicious packages and install scripts	CWE-506	A08	supply-chain	postinstall|preinstall|install.?script|lifecycle|ignore-scripts|obfuscat|exfil|reverse.?shell|malicious|base64.?payload|encoded.?payload|build.?script|cmdclass|execute_process|shell.?command|download.*(execut|hash|checksum)|piping.?curl|base64.?decode|hex.*encoded|c2.?beacon|network.?call	hardening
+C63	Dependency confusion and registry scoping	CWE-427	A08	supply-chain	dependency.?confusion|confus|scope.*registry|private.?registry|non.?(standard|rubygems|pypi).*(registry|repository|index)|unscoped.?npm|private.?naming|registry.?url|non-pypi	hardening
+C64	Typosquatting, slopsquatting and release age	CWE-1357	A08	supply-chain	release.?age|cooldown|minimum.?age|typosquat|slopsquat|hallucinat	hardening
+C65	Package manager credentials and publishing hygiene	CWE-522	A08	supply-chain	npmrc|npm.?token|_authtoken|publish|npmignore|\b2fa\b|trusted.?publish	hardening
+C66	SBOM, provenance and signing	CWE-494	A08	supply-chain	sbom|provenance|sigstore|cosign|signing|attestation|slsa	hardening
+C68	Git and tarball dependencies	CWE-829	A08	supply-chain	git\+|git.?dep|tarball|github:|exotic|git.?source|git.?submodule|submodule|replace.?directive	hardening
+C74	Runtime and version drift	CWE-1104	A06	quality	drift|node.?version|engines|nvmrc|runtime.?version	hardening
+C15	XML and LDAP injection (XXE, XML bomb)	CWE-611	A03	injection	ldap|xxe|xml.?bomb|billion.?laugh|xpath|external.?entit	code-scan
+C84	GraphQL hardening (depth, cost, introspection)	CWE-770	A05	dos	graphql|gql-	code-scan
+C77	CI/CD pipeline security	CWE-1357	A08	supply-chain	cicd|pull_request_target|actions.*(inject|pin)|gitlab.?ci|circleci|drone|expression.?inj|deploy.*(approval|protection)|workflow|github.?actions|actions_allow|self-hosted|artifact.?poison|cache.?poison|third-party.?action|github_token	ci-config
+C81	Browser link and frame hygiene	CWE-1022	A05	config	tabnabbing|iframe|target=_blank|noopener|sandbox	code-scan
+C82	Source integrity (Trojan Source, invisible characters)	CWE-1007	A08	supply-chain	bidi|zero-width|zwsp|trojan|invisible|homoglyph	code-scan
+C79	API specification security (OpenAPI)	CWE-1059	A05	config	openapi|api-0|security.?scheme	api-spec
+C80	Cloud and host privilege (IAM wildcards, become)	CWE-250	A05	config	iam|become|wildcard.?(action|resource)|targets.?every.?host|ansible	iac
+C78	Electron and desktop shell hardening	CWE-1021	A05	config	electron|contextbridge|webview|nodeintegration|openexternal	desktop
+C83	Security policy and project hygiene	CWE-1059	A05	quality	security\.md|license.?file|missing.?license|rfc1918|internal.*ip	policy

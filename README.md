@@ -238,6 +238,9 @@ that, documented in **`docs/nodesec.md`**:
 - `apps/api/src/app/gaps/` — flaws that established Node.js scanners find and keur did
   not (reflected XSS through `res.send`, `res.sendFile` with a request path, property
   injection), with a safe counterpart and `./rule-test-gaps.sh`. Write-up: `docs/gaps.md`.
+- `docs/check-catalogue/` — 1532 checkable items for TypeScript, Node.js, npm, React,
+  Next.js, NestJS and Express, merged from about 50 sources with their detection method;
+  `coverage.md` shows which classes have no fixture yet.
 
 ```bash
 ./list-intentional.sh --count   # every annotated flaw, counted per app

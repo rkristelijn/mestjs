@@ -39,6 +39,14 @@ Annotations point into these lists by number (`jsts#31`, `nest#29`). The number
 makes coverage measurable: an item without a fixture is a gap, an item without a
 keur rule is a rule to write.
 
+## Check catalogue
+
+The sources below, and about 40 more, have been read into one deduplicated list of
+1532 checkable items with their detection method and sources:
+[check-catalogue/](./check-catalogue/readme.md). Its [coverage.md](./check-catalogue/coverage.md)
+shows per class how many items exist and how many flaws mestjs plants for it, which
+is the quickest way to find the next fixture.
+
 ## Other sources for TypeScript and Node.js antipatterns
 
 | Source | What it adds |
@@ -56,7 +64,8 @@ keur rule is a rule to write.
 
 ## Adding a flaw
 
-1. Pick an item from a source above that has no fixture yet.
+1. Pick an item from the [check catalogue](./check-catalogue/catalogue.md) or a source
+   above that has no fixture yet, and cite its id (`catalogue D01-008`) in the annotation.
 2. Put `INTENTIONAL (<rule or CWE>): <why>` above the flaw and the research
    number (`jsts#N`, `nest#N`) next to it. Add an `@id MEST-VULN-<AREA>-<NAME>`
    only if you can prove it over HTTP.
