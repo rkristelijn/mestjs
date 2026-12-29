@@ -4,6 +4,6 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({ selector: 'app-logo', template: '<div [innerHTML]="logo"></div>' })
 export class LogoComponent {
-  logo = this.sanitizer.bypassSecurityTrustHtml('<b>APS</b>');
+  logo = this.sanitizer.bypassSecurityTrustHtml('<b>ACME</b>');
   constructor(private sanitizer: DomSanitizer) {}
 }
