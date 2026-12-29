@@ -1,0 +1,127 @@
+# Scanner benchmark: every scanner on fixtures/catalogue, scored with TP/FN/FP/TN per tool.
+#
+# Manual trigger only (workflow_dispatch): the benchmark is not a gate and should not spend CI
+# minutes on every push. Run it locally first with bench/run.sh; this workflow runs the same
+# adapters, one job per scanner, and a final job scores them and writes the table to the run
+# summary. Versions are pinned to the ones measured locally (see bench/readme.md).
+name: scanner-bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      keur-version:
+        description: keur release tag for the rkristelijn/keur action
+        required: false
+        default: v0.2.0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scanner-bench
+  cancel-in-progress: true
+
+env:
+  TARGET: fixtures/catalogue
+
+jobs:
+  keur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Workaround: the keur v0.2.0 linux-amd64 release links libre2 dynamically
+      # (error while loading shared libraries: libre2.so.10). Drop this step once a keur release
+      # ships a static binary.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libre2-10
+      # The published keur action installs the checksum-verified release binary and puts it on
+      # PATH; --version is enough here, the adapter runs the scan itself.
+      - uses: rkristelijn/keur@v0.2.0
+        with:
+          version: ${{ inputs.keur-version }}
+          args: --version
+      # The release binary has no built-in rules; it reads rules/ and defaults/ from KEUR_HOME.
+      # Take them from the same tag as the binary, so the benchmark measures that release.
+      - uses: actions/checkout@v4
+        with:
+          repository: rkristelijn/keur
+          ref: ${{ inputs.keur-version }}
+          path: .keur-src
+          sparse-checkout: |
+            rules
+            defaults
+      - run: mkdir -p bench/out && KEUR_HOME="$GITHUB_WORKSPACE/.keur-src" bash bench/adapters/keur.sh "$TARGET" > bench/out/keur.tsv && test -s bench/out/keur.tsv
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-keur, path: bench/out/keur.tsv }
+
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install semgrep==1.190.0
+      - run: |
+          mkdir -p bench/out
+          bash bench/adapters/semgrep.sh "$TARGET" > bench/out/semgrep.tsv
+          bash bench/adapters/semgrep-packs.sh "$TARGET" > bench/out/semgrep-packs.tsv
+          test -s bench/out/semgrep.tsv && test -s bench/out/semgrep-packs.tsv
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-semgrep, path: bench/out/*.tsv }
+
+  njsscan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install njsscan==1.0.1
+      - run: mkdir -p bench/out && bash bench/adapters/njsscan.sh "$TARGET" > bench/out/njsscan.tsv && test -s bench/out/njsscan.tsv
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-njsscan, path: bench/out/njsscan.tsv }
+
+  eslint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      # The adapter installs the pinned plugins from bench/eslint/package.json into bench/.cache
+      # with --ignore-scripts; nothing is installed in the repo root.
+      - run: mkdir -p bench/out && bash bench/adapters/eslint.sh "$TARGET" > bench/out/eslint.tsv && test -s bench/out/eslint.tsv
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-eslint, path: bench/out/eslint.tsv }
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      TRUFFLEHOG_VERSION: 3.97.9
+    steps:
+      - uses: actions/checkout@v4
+      # Release tarballs from the projects' own GitHub releases, pinned versions.
+      - run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar xz -C "$RUNNER_TEMP/bin" gitleaks
+          curl -fsSL "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_linux_amd64.tar.gz" | tar xz -C "$RUNNER_TEMP/bin" trufflehog
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: |
+          mkdir -p bench/out
+          bash bench/adapters/gitleaks.sh "$TARGET" > bench/out/gitleaks.tsv
+          bash bench/adapters/trufflehog.sh "$TARGET" > bench/out/trufflehog.tsv
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-secrets, path: bench/out/*.tsv }
+
+  score:
+    needs: [keur, semgrep, njsscan, eslint, secrets]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: bench-*, path: bench/out, merge-multiple: true }
+      - run: bash bench/score.sh bench/out >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-scores, path: "bench/out/*" }
