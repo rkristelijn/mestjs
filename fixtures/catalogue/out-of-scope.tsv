@@ -11,3 +11,5 @@ D10-153	out of scope: container, image or CI scanner, not Node/npm code or confi
 D11-016	out of scope: container, image or CI scanner, not Node/npm code or config
 D12-045	out of scope: container, image or CI scanner, not Node/npm code or config
 D05-016	out of scope: network policy, IMDS and host network (Kubernetes, cloud), not Node/npm
+D07-044	out of scope: the Server Actions key is set only in deploy config (Dockerfile/CI), not in Node/npm code or config
+D12-073	out of scope: container, image or CI scanner, not Node/npm code or config
