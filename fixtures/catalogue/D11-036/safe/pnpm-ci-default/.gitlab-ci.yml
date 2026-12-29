@@ -1,0 +1,6 @@
+build:
+  image: node:24
+  script:
+    - corepack enable
+    - pnpm install
+    - pnpm build

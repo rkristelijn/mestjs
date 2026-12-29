@@ -1,0 +1,6 @@
+build:
+  image: node:24
+  script:
+    - npm install -g pnpm@9.15.0
+    - pnpm install --frozen-lockfile
+    - pnpm build

@@ -1,0 +1,6 @@
+{
+  "name": "mestjs-cli",
+  "version": "0.3.0",
+  "bin": { "mestjs": "dist/cli.js" },
+  "main": "dist/index.js"
+}

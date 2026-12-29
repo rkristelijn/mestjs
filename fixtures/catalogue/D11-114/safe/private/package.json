@@ -1,0 +1,6 @@
+{
+  "name": "mestjs-app",
+  "version": "0.3.0",
+  "private": true,
+  "main": "dist/index.js"
+}
