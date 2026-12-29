@@ -1,0 +1,6 @@
+{
+  "name": "@mestjs/material",
+  "version": "7.0.0",
+  "main": "src/index.ts",
+  "publishConfig": { "access": "public", "directory": "build" }
+}

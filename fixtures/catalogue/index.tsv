@@ -6,7 +6,7 @@ D09-073	C46	CWE-250	Dockerfile final stage runs as root	DK-SEC-010 KEUR-IAC-002
 D06-064	C25	CWE-200	default session cookie name reveals the framework	KEUR-SESS-005 KEUR-SESS-005b
 D06-067	C25	CWE-613	session middleware without a store uses the in-memory MemoryStore	KEUR-SESS-006 KEUR-SESS-006b
 D06-053	C25	CWE-614	session cookie without the Secure attribute	SESS-010
-D10-137	C75	CWE-1068	lint config without a security plugin	KEUR-CFG-003
+D10-137	C75	CWE-1068	lint config without a security plugin	KEUR-CFG-003 KEUR-CFG-003b
 D11-114	C65	CWE-538	published package without a files allowlist	SCA-085
 D11-041	C61	CWE-1357	dependencies with floating version specifiers	SCA-073
 D11-053	C62	CWE-506	dependency lifecycle scripts not disabled in .npmrc	SCA-086
@@ -18,7 +18,7 @@ D01-062	C04	CWE-94	node:vm used as a sandbox for untrusted code	KEUR-NODE-020
 D03-046	C07	CWE-79	EJS raw output tag on a variable	TMPL-010
 D07-025	C30	CWE-328	MD5 or SHA-1 used for a security purpose	SEC-038
 D08-073	C32	CWE-312	secrets or personal data in a JWT payload	KEUR-NODE-021
-D02-054	C10	CWE-915	validation schema passes unknown keys through	KEUR-NODE-022
+D02-054	C10	CWE-915	validation schema passes unknown keys through	KEUR-NODE-022 KEUR-NODE-022b KEUR-NODE-022c
 D04-030	C23	CWE-601	redirect target taken from the request	BE-SEC-024 SEC-015
 D01-001	C01	CWE-89	SQL built by interpolation of a value	KEUR-SQLI-002
 D07-046	C31	CWE-208	secret or signature compared with ===	KEUR-NODE-023
