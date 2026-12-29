@@ -61,8 +61,12 @@ KEUR_RULES_DIRS="$RULES" "$BIN" --dir "$ROOT" 2>/dev/null |
 
 only=" ${ONLY[*]:-} "
 # all index files: index.tsv plus index-<owner>.tsv per contributor, so parallel work does not
-# conflict in one file; header once, first row per cid wins
-awk -F"\t" 'FNR == 1 { if (!h++) print; next } !seen[$1]++' "$ROOT"/index*.tsv > "$tmp/index"
+# conflict in one file. Per cid: the first row gives class, CWE and title; expect is the union
+# of every file's expect, and "-" never hides a real rule list.
+awk -F"\t" -v OFS="\t" 'FNR == 1 { if (!h++) hdr = $0; next }
+  { if (!($1 in row)) { row[$1] = $0; order[++n] = $1 }
+    m = split($5, e, " "); for (i = 1; i <= m; i++) if (e[i] != "-" && !(($1, e[i]) in has)) { has[$1, e[i]] = 1; ex[$1] = ex[$1] " " e[i] } }
+  END { print hdr; for (i = 1; i <= n; i++) { c = order[i]; split(row[c], f, "\t"); x = ex[c]; sub(/^ /, "", x); print f[1], f[2], f[3], f[4], (x == "" ? "-" : x) } }' "$ROOT"/index*.tsv > "$tmp/index"
 cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v files="$FILES" -v only="$only" -v idxfile="$tmp/index" '
   function isq(c) { return c ~ /^(quality|build|style|performance|reliability|architecture|docs|correctness|best-practice|antipattern|observability|deprecated|inclusivity)$/ }
   $1 == "F" { hit[$2, $3, $4, $5] = 1; rules[$2, $3] = rules[$2, $3] " " $5; cat[$5] = $6; next }
