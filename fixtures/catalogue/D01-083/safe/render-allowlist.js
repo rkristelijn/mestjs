@@ -4,6 +4,7 @@ const app = express();
 const PAGES = new Set(['home', 'about']);
 
 app.get('/page/:page', (req, res) => {
-  if (!PAGES.has(req.params.page)) return res.sendStatus(404);
-  res.render(req.params.page, { title: String(req.query.title) });
+  const page = String(req.params.page);
+  if (!PAGES.has(page)) return res.sendStatus(404);
+  res.render(page, { title: String(req.query.title) });
 });

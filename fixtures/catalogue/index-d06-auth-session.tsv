@@ -1,0 +1,18 @@
+cid	class	cwe	title	expect
+D06-015	C27	CWE-348	Client IP from trusted proxy data	KEUR-NODE-300
+D06-058	C25	CWE-614	Session cookie __Host- prefix	KEUR-SESS-303 KEUR-SESS-304
+D06-114	C26	CWE-287	Authorization server PKCE and grants	KEUR-NODE-301
+D06-094	C26	CWE-345	JWT issuer and audience verified	KEUR-NODE-302
+D06-102	C26	CWE-922	Tokens not in browser storage	WEB-SEC-300
+D06-017	C27	CWE-204	Generic login failure message	KEUR-NODE-303
+D06-032	C27	CWE-308	OTP window and backup codes	KEUR-NODE-304
+D06-060	C25	CWE-1275	Session cookie sets domain	-
+D06-061	C25	CWE-1275	Session cookie sets path	-
+D06-062	C25	CWE-613	Session cookie sets expiry	-
+D06-068	C25	CWE-598	Session id only from cookie	KEUR-SESS-305
+D06-098	C26	CWE-613	express-jwt isRevoked	KEUR-NODE-305
+D06-103	C26	CWE-200	jose sign payload not whole parameter	KEUR-NODE-306
+D06-110	C26	CWE-285	Audience and scope checked	KEUR-NODE-302
+D06-016	C27	CWE-204	Identical answers for known and unknown accounts	KEUR-NODE-303
+D06-070	C25	CWE-613	Logout destroys server session	KEUR-SESS-306
+D06-087	C26	CWE-347	Verify, not only decode	KEUR-NODE-307

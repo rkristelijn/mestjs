@@ -1,4 +1,4 @@
-// catalogue D01-095, safe form: a doctype handler on a non-sax emitter.
+// catalogue D01-095, safe form: a doctype handler on a plain emitter.
 import { EventEmitter } from 'events';
 
 const bus = new EventEmitter();
