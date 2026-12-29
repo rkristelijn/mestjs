@@ -7,6 +7,9 @@ import { InsecureModule } from './insecure/insecure.module';
 import { SlopModule } from './slop/slop.module';
 import { LoginModule } from './login/login.module';
 import { Lucky13Module } from './lucky13/lucky13.module';
+import { NodesecModule } from './nodesec/nodesec.module';
+import { ResearchModule } from './research/research.module';
+import { GapsModule } from './gaps/gaps.module';
 
 // KEUR-EXPECT: KEUR-NEST-003
 // KEUR-CATEGORY: security
@@ -20,7 +23,7 @@ import { Lucky13Module } from './lucky13/lucky13.module';
 //   route (login included) accepts unbounded requests — open to credential
 //   brute-forcing and request-flood DoS (CWE-770). Fires KEUR-NEST-003.
 @Module({
-  imports: [ItemsModule, AuthModule, InsecureModule, SlopModule, LoginModule, Lucky13Module],
+  imports: [ItemsModule, AuthModule, InsecureModule, SlopModule, LoginModule, Lucky13Module, NodesecModule, ResearchModule, GapsModule],
   controllers: [AppController],
   providers: [AppService],
 })

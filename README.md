@@ -217,6 +217,33 @@ Full mapping (vuln → fixture → keur rule → detection result) and the FN ta
 breaches, with a roadmap to make this corpus complete:
 **`docs/nestjs-typescript-security-issues.md`**.
 
+### nodesec and supply-chain-lab — gap-driven additions
+
+A coverage analysis (fixtures vs checklists vs detectors, per vulnerability
+class) showed classes with no fixture or no detector. Two clusters close part of
+that, documented in **`docs/nodesec.md`**:
+
+- `apps/api/src/app/nodesec/` — eight exploit-proven flaws (NoSQL injection,
+  command injection, ReDoS, unsafe deserialization, parameter pollution, open
+  redirect, data exposure, 500 MB body limit) plus annotated timing, TLS and
+  plaintext-password flaws. Each `@id` has an `@proves` in
+  `apps/api-e2e/src/nodesec/nodesec.spec.ts`.
+- `fixtures/supply-chain-lab/` — repository configuration with 22 deliberate
+  repository configuration flaws for config, supply-chain, CI and container
+  scanners (config only).
+- `apps/api/src/app/research/` and `apps/help-bot/src/app/dom-sinks.ts` — flaws taken
+  from the documented antipattern lists (five exploit-proven, seven client-side
+  sinks). Where each flaw comes from: `docs/sources.md`; mapping of documented
+  antipatterns to flaws: `docs/research-map.md`; write-up: `docs/research.md`.
+- `apps/api/src/app/gaps/` — flaws that established Node.js scanners find and keur did
+  not (reflected XSS through `res.send`, `res.sendFile` with a request path, property
+  injection), with a safe counterpart and `./rule-test-gaps.sh`. Write-up: `docs/gaps.md`.
+
+```bash
+./list-intentional.sh --count   # every annotated flaw, counted per app
+./list-intentional.sh --tsv     # same, machine readable (file, line, id, tag, CWE, text)
+```
+
 ## License
 
 MIT — see the workspace license. Use at your own (considerable) risk.
