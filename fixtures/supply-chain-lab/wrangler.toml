@@ -1,0 +1,5 @@
+name = "supply-chain-lab"
+main = "src/server.ts"
+[vars]
+# INTENTIONAL (CWE-798): a credential literal in Workers config (placeholder value)
+API_TOKEN = "MEST_PLACEHOLDER_NOT_A_SECRET"

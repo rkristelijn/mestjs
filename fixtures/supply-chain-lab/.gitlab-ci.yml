@@ -1,0 +1,6 @@
+install:
+  script:
+    # INTENTIONAL (OWASP-NPM-2, CWE-829): resolves from package.json, not from the lockfile
+    - npm install
+    # INTENTIONAL (SCA-063, CWE-494): a remote script piped straight into a shell
+    - curl -sSL https://get.mest.invalid/setup.sh | sh

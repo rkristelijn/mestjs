@@ -1,0 +1,27 @@
+{
+  "//": "mestjs supply-chain-lab, INTENTIONALLY INSECURE repository configuration. Placeholders only, do not install.",
+  "name": "supply-chain-lab",
+  "version": "1.0.0",
+  "//1": "INTENTIONAL (OWASP-NPM-3, CWE-506): lifecycle script with no ignore-scripts policy anywhere in the repo",
+  "scripts": { "postinstall": "echo mestjs fixture: nothing to install" },
+  "publishConfig": { "access": "public" },
+  "dependencies": {
+    "//2": "INTENTIONAL (CWE-1104): end-of-life and deprecated major versions",
+    "aws-sdk": "^2.1000.0",
+    "jsonwebtoken": "^8.5.1",
+    "//3": "INTENTIONAL (EX-SEC-010, CWE-693): Express with no helmet",
+    "express": "^4.19.0",
+    "//4": "INTENTIONAL (CWE-1104): unsupported Next.js major",
+    "next": "^13.5.0",
+    "//5": "INTENTIONAL (CWE-1357): wildcard version of an unpinned package",
+    "left-pad": "*",
+    "//6": "INTENTIONAL (OWASP-NPM-12, CWE-427): a scoped package that resolves from a private host, the lockfile has it, .npmrc does not map the scope",
+    "@mest/core": "^1.0.0",
+    "//7": "INTENTIONAL (CWE-829): dependency straight from a git URL",
+    "legacy": "git+https://git.mest.invalid/mest/legacy.git#0123456789abcdef0123456789abcdef01234567"
+  },
+  "devDependencies": {
+    "//8": "INTENTIONAL (CWE-506): an Nx version from the 2025-08 compromised range (text only, never installed)",
+    "nx": "21.5.0"
+  }
+}

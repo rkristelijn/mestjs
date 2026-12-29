@@ -1,0 +1,2 @@
+# INTENTIONAL (CWE-522): .npmignore without a files allowlist in package.json, so .gitignore is not used when packing and local files can be published
+test
