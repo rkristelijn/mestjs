@@ -10,6 +10,7 @@ locally and in CI.
 bench/run.sh                       # all adapters, results in bench/out/
 bench/run.sh keur semgrep eslint   # a subset
 bench/score.sh bench/out           # score again without re-running the scanners
+bench/compare.sh OUT_A OUT_B        # detection difference between two scored runs (for example keur main vs a PR)
 ```
 
 Tools that are not installed are skipped. The ESLint adapter installs its pinned plugins into
