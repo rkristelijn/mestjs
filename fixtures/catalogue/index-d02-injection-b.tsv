@@ -1,0 +1,23 @@
+cid	class	cwe	title	expect
+D02-034	C09	CWE-1321	Built-in prototypes frozen	KEUR-NODE-220
+D02-035	C09	CWE-1321	Node started with --disable-proto	KEUR-NODE-221
+D02-051	C10	CWE-915	Nest DTO and strict ValidationPipe	KEUR-NEST-222 KEUR-NEST-222b KEUR-NEST-222c
+D02-135	C71	CWE-20	DTOs are classes imported by value	KEUR-NEST-223
+D02-064	C12	CWE-174	Decode once before validation	KEUR-NODE-224
+D02-085	C13	CWE-1333	Simple string routes	EX-SEC-225
+D02-107	C71	CWE-1284	Numeric input validated and range checked	KEUR-NODE-226
+D02-110	C71	CWE-436	Content-Type required, 415 otherwise	EX-SEC-227
+D02-119	C71	CWE-185	Regex anchored and grouped	KEUR-NODE-228
+D02-092	C71	CWE-20	Server action arguments validated	KEUR-NEXT-229 KEUR-NEXT-229b
+D02-006	C06	CWE-22	Generated upload storage name	KEUR-NODE-230
+D02-011	C06	CWE-434	Uploads outside static directory	EX-SEC-231
+D02-003	C06	CWE-22	path.join values checked for traversal	KEUR-NODE-232 KEUR-NODE-232b
+D02-131	C71	CWE-20	ValidationPipe bound globally	KEUR-NEST-233
+D02-002	C06	CWE-22	fs without non-static path	KEUR-NODE-234
+D02-026	C09	CWE-1321	Recursive merge skips dangerous keys	-
+D02-029	C09	CWE-915	No request data as property or header name	KEUR-NODE-013 KEUR-NODE-236
+D02-031	C09	CWE-1321	Map and Object.hasOwn for dictionaries	KEUR-NODE-237
+D02-044	C10	CWE-915	Registration forces lowest role	KEUR-NODE-238
+D02-058	C10	CWE-200	Responses return only needed fields	KEUR-NODE-238b
+D02-062	C12	CWE-134	No untrusted format strings	KEUR-NODE-239
+D02-106	C71	CWE-1236	CSV cells neutralised	KEUR-NODE-239b KEUR-NODE-239c

@@ -1,0 +1,17 @@
+cid	class	cwe	title	expect
+D10-026	C43	CWE-400	HTTP server request, header and idle timeouts	KEUR-NODE-390
+D10-082	C73	CWE-710	Strict mode enabled	KEUR-CFG-380
+D10-090	C73	CWE-710	tsconfig strict on after extends	KEUR-CFG-380 KEUR-CFG-381
+D10-091	C73	CWE-710	Effective tsconfig not weakened by child	KEUR-CFG-380
+D10-092	C73	CWE-710	noImplicitAny not disabled	KEUR-CFG-380
+D10-112	C73	CWE-1104	Erasable syntax only for type stripping	KEUR-NODE-382
+D10-067	C48	CWE-636	Auth and validation code fails closed	KEUR-NODE-383
+D10-016	C43	CWE-400	Resource-heavy work off the event loop	KEUR-NODE-389
+D10-019	C43	CWE-770	Server-side maximum on page size	KEUR-NODE-387 KEUR-NODE-387b
+D10-028	C43	CWE-770	Third-party responses bounded in size and redirects	KEUR-NODE-388
+D10-049	C44	CWE-367	No check-then-open file race (TOCTOU)	KEUR-NODE-380 KEUR-NODE-012
+D10-060	C48	CWE-248	Emitters have an error listener	KEUR-NODE-381 KEUR-NODE-381b
+D10-064	C48	CWE-209	NestJS global exception filter	KEUR-NEST-380b
+D10-086	C73	CWE-20	No type assertions on untrusted data	KEUR-NODE-386
+D10-017	C43	CWE-834	Loop not bounded by user-controlled length	KEUR-NODE-385
+D10-020	C43	CWE-400	Ajv not built with allErrors true	KEUR-NODE-384

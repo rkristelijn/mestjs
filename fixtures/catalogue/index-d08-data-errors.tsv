@@ -1,0 +1,16 @@
+cid	class	cwe	title	expect
+D08-086	C32	CWE-524	Sensitive responses lack Cache-Control no-store	KEUR-NODE-340
+D08-026	C35	CWE-209	No error middleware registered after routes	KEUR-NODE-341 KEUR-NODE-341b
+D08-047	C35	CWE-538	Static serving of source, config or home directory	KEUR-NODE-342
+D08-089	C32	CWE-200	Sensitive form fields allow autocomplete or use text type	WEB-SEC-343
+D08-094	C32	CWE-359	Personal data sent to third-party APIs	KEUR-NODE-344
+D08-003	C50	CWE-778	Failed logins not logged or password logged	KEUR-NODE-345
+D08-009	C50	CWE-209	5xx response without opaque reference	KEUR-NODE-346 KEUR-NODE-346b
+D08-052	C35	CWE-125	Buffer noAssert flag	KEUR-NODE-347
+D08-055	C32	CWE-200	Secret entity columns not excluded	KEUR-NEST-348
+D08-057	C32	CWE-200	Raw @Res() bypasses Nest serialization	KEUR-NEST-349
+D08-063	C32	CWE-200	Server action closure holds secret	KEUR-NEXT-350
+D08-081	C32	CWE-319	gRPC insecure credentials	KEUR-NODE-351
+D08-054	C32	CWE-213	Whole entity returned in response	KEUR-NODE-238b KEUR-NEST-352
+D08-075	C32	CWE-598	Credentials in URL query string	KEUR-NODE-353
+D08-115	C72	CWE-200	Server-only module missing or imported by client	KEUR-NEXT-354

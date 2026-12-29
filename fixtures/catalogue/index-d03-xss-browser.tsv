@@ -1,0 +1,13 @@
+cid	class	cwe	title	expect
+D03-071	C07	CWE-79	Markdown and user CSS sanitized	WEB-SEC-250
+D03-057	C07	CWE-79	Template escapeMarkup not disabled	WEB-SEC-240
+D03-047	C07	CWE-79	Handlebars and Mustache unescaped variables	WEB-SEC-241
+D03-048	C07	CWE-79	Pug unescaped output	WEB-SEC-242
+D03-068	C07	CWE-79	serialize-javascript unsafe true	WEB-SEC-243
+D03-072	C07	CWE-79	User SVG and HTML cannot run script	WEB-SEC-244
+D03-081	C07	CWE-79	jQuery html setter with non-literal	WEB-SEC-245
+D03-088	C07	CWE-79	Single character string replace escaping	WEB-SEC-246 WEB-SEC-246b
+D03-090	C07	CWE-79	Non-recursive replace removal of patterns	WEB-SEC-247
+D03-100	C07	CWE-79	AngularJS strict contextual escaping on	WEB-SEC-248
+D03-013	C07	CWE-79	Allowlist sanitizer before DOM sink	WEB-SEC-247
+D03-037	C07	CWE-79	Request data written to response	WEB-SEC-249

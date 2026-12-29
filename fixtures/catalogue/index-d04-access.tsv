@@ -1,0 +1,15 @@
+cid	class	cwe	title	expect
+D04-046	C20	CWE-639	Object owner taken from client-supplied id	KEUR-NODE-260 KEUR-NODE-260b
+D04-047	C20	CWE-639	Tenant id from client-supplied value	KEUR-NODE-260
+D04-053	C20	CWE-639	Sequential primary keys exposed as public ids	KEUR-NODE-261 KEUR-NODE-261b
+D04-023	C22	CWE-352	CSRF middleware before method-override	KEUR-NODE-262
+D04-004	C22	CWE-352	CSRF exclusion by predicate on raw URL	KEUR-NODE-263
+D04-009	C22	CWE-352	CSRF token only in cookie or insecure csurf cookie mode	KEUR-NODE-264
+D04-038	C23	CWE-601	Redirect validated by string match	KEUR-NODE-265
+D04-075	C21	CWE-862	Guard or middleware allows when no rule matches	KEUR-NEST-266
+D04-122	C76	CWE-436	Path matching mismatch in URL guards	KEUR-NEXT-268
+D04-041	C23	CWE-601	Client-side navigation to unvalidated target	RCT-SEC-269
+D04-070	C21	CWE-807	Role or admin flag from client-controlled value	KEUR-NODE-270
+D04-074	C21	CWE-807	Authorization decision from searchParams or params	KEUR-NEXT-271
+D04-081	C21	CWE-552	Private files served by static mount	KEUR-NODE-272
+D04-115	C21	CWE-862	Server action without authorization	KEUR-NEXT-273 KEUR-NEXT-273b

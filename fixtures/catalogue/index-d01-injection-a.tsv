@@ -1,0 +1,13 @@
+cid	class	cwe	title	expect
+D01-055	C04	CWE-95	eval only with a string literal	KEUR-NODE-200
+D01-052	C04	CWE-95	No implied eval	KEUR-NODE-201
+D01-044	C03	CWE-78	Library functions instead of shelling out	KEUR-NODE-202
+D01-038	C03	CWE-78	shelljs exec without non-literal commands	KEUR-NODE-203
+D01-063	C04	CWE-94	Request data not in vm run or compile functions	KEUR-NODE-204
+D01-065	C04	CWE-94	Request data not executed by vm2	KEUR-NODE-204b
+D01-067	C04	CWE-94	Request data not run through the sandbox package	KEUR-NODE-204c
+D01-066	C04	CWE-94	Request data not used as vm sandbox or context	KEUR-NODE-205
+D01-061	C04	CWE-94	Dynamic method lookup restricted to an allowlist	KEUR-NODE-206
+D01-083	C08	CWE-22	res.render view fixed or allowlisted, locals field by field	KEUR-NODE-207
+D01-093	C15	CWE-611	node-expat not fed request data	KEUR-NODE-208
+D01-095	C15	CWE-611	sax doctype handling reviewed	KEUR-NODE-209

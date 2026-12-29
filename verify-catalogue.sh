@@ -49,7 +49,19 @@ command -v jq >/dev/null || { echo "jq is required" >&2; exit 1; }
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 # findings: "F<TAB>cid<TAB>half<TAB>file<TAB>rule<TAB>category"
-KEUR_RULES_DIRS="$RULES" "$BIN" --dir "$ROOT" 2>/dev/null |
+# if KEUR_RULES is set, load ONLY that tree (an empty KEUR_HOME stops the built-in rules from
+# loading a second time); without it, the build's own rules
+if [[ -n "${KEUR_RULES:-}" ]]; then mkdir -p "$tmp/nohome"; run_home="$tmp/nohome"; else run_home="$KEUR"; fi
+# Every <cid>/bad and <cid>/safe folder is scanned as a project of its own, so project-scope
+# counter-evidence (refute, ADR-081) in one item cannot silence another item. package.json of
+# the corpus goes first in each run: keur derives facts (requires:) from the first file's folder.
+if [[ ${#ONLY[@]} -gt 0 ]]; then
+  ( cd "$ROOT" && for c in "${ONLY[@]}"; do for h in bad safe; do [[ -d "$c/$h" ]] && printf '%s\n' "$c/$h"; done; done ) > "$tmp/halves"
+else
+  ( cd "$ROOT" && for d in */bad */safe; do [[ -d "$d" ]] && printf '%s\n' "$d"; done ) > "$tmp/halves"
+fi
+export KEUR_HOME="$run_home" KEUR_RULES_DIRS="$RULES" BIN ROOT
+xargs -P 8 -I{} bash -c 'cd "$ROOT" && files=$(find "{}" -type f | sort) && [[ -n "$files" ]] && "$BIN" --files package.json $files 2>/dev/null || true' < "$tmp/halves" |
   jq -r 'select(.file != null) | (.file | split("/")) as $p
          | select(($p | length) >= 3 and ($p[1] == "bad" or $p[1] == "safe"))
          | ["F", $p[0], $p[1], ($p[2:] | join("/")), .rule, (.category // "")] | @tsv' 2>/dev/null |
@@ -59,11 +71,18 @@ KEUR_RULES_DIRS="$RULES" "$BIN" --dir "$ROOT" 2>/dev/null |
   sed 's#^\./##' | awk -F/ '{ f = $3; for (i = 4; i <= NF; i++) f = f "/" $i; printf "L\t%s\t%s\t%s\n", $1, $2, f }' |
   sort > "$tmp/files"
 
+# items listed in out-of-scope.tsv (cid, reason) are not scored: they belong to another rule set
+# (Docker, IaC, CI) and stay only as documentation
+oos=" "; [[ -f "$ROOT/out-of-scope.tsv" ]] && oos=" $(awk -F'\t' 'NR>1{printf "%s ", $1}' "$ROOT/out-of-scope.tsv")"
 only=" ${ONLY[*]:-} "
 # all index files: index.tsv plus index-<owner>.tsv per contributor, so parallel work does not
-# conflict in one file; header once, first row per cid wins
-awk -F"\t" 'FNR == 1 { if (!h++) print; next } !seen[$1]++' "$ROOT"/index*.tsv > "$tmp/index"
-cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v files="$FILES" -v only="$only" -v idxfile="$tmp/index" '
+# conflict in one file. Per cid: the first row gives class, CWE and title; expect is the union
+# of every file's expect, and "-" never hides a real rule list.
+awk -F"\t" -v OFS="\t" 'FNR == 1 { if (!h++) hdr = $0; next }
+  { if (!($1 in row)) { row[$1] = $0; order[++n] = $1 }
+    m = split($5, e, " "); for (i = 1; i <= m; i++) if (e[i] != "-" && !(($1, e[i]) in has)) { has[$1, e[i]] = 1; ex[$1] = ex[$1] " " e[i] } }
+  END { print hdr; for (i = 1; i <= n; i++) { c = order[i]; split(row[c], f, "\t"); x = ex[c]; sub(/^ /, "", x); print f[1], f[2], f[3], f[4], (x == "" ? "-" : x) } }' "$ROOT"/index*.tsv > "$tmp/index"
+cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v files="$FILES" -v only="$only" -v oos="$oos" -v idxfile="$tmp/index" '
   function isq(c) { return c ~ /^(quality|build|style|performance|reliability|architecture|docs|correctness|best-practice|antipattern|observability|deprecated|inclusivity)$/ }
   $1 == "F" { hit[$2, $3, $4, $5] = 1; rules[$2, $3] = rules[$2, $3] " " $5; cat[$5] = $6; next }
   $1 == "L" { nf[$2, $3]++; fl[$2, $3, nf[$2, $3]] = $4; next }
@@ -71,6 +90,7 @@ cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v fi
     while ((getline line < idxfile) > 0) {
       split(line, c, "\t"); if (c[1] == "cid") continue
       cid = c[1]; if (only != "  " && index(only, " " cid " ") == 0) continue
+      if (index(oos, " " cid " ") > 0) { skipped++; continue }
       # item rules: expect, or discovered (fires on a bad file, on no safe file)
       delete R; nr = 0
       if (c[5] != "-" && c[5] != "") { nr = split(c[5], tmpr, " "); for (k = 1; k <= nr; k++) R[tmpr[k]] = 1; mode = "expect" }
@@ -111,7 +131,7 @@ cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v fi
     if (!tsv) {
       prec = (T[1] + T[3]) ? 100 * T[1] / (T[1] + T[3]) : 0
       rec = (T[1] + T[2]) ? 100 * T[1] / (T[1] + T[2]) : 0
-      printf "\nitems %d: %d without a rule, %d clean (no FN, no FP), %d with gaps\n", items, none, clean, items - none - clean
+      printf "\nitems %d: %d without a rule, %d clean (no FN, no FP), %d with gaps; %d out of scope (not scored)\n", items, none, clean, items - none - clean, skipped
       printf "files: TP %d, FN %d, FP %d, TN %d (precision %.0f%%, recall %.0f%%)\n", T[1], T[2], T[3], T[4], prec, rec
       if (check) printf "%d items with expect set have FN or FP\n", bad
     }

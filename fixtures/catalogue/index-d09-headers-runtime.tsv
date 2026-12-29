@@ -1,0 +1,16 @@
+cid	class	cwe	title	expect
+D09-019	C40	CWE-693	No unsafe-eval in enforced CSP	WEB-SEC-365
+D09-022	C40	CWE-693	Baseline CSP directives	WEB-SEC-368 WEB-SEC-368b
+D09-046	C40	CWE-693	Cross-Origin-Opener-Policy same-origin	KEUR-NODE-360 KEUR-NODE-361
+D09-051	C40	CWE-693	X-DNS-Prefetch-Control off	KEUR-NODE-361
+D09-097	C49	CWE-250	Node permission model with narrow allow lists	KEUR-NODE-372
+D09-106	C80	CWE-732	Private cloud storage buckets	KEUR-NODE-371
+D09-016	C40	CWE-693	CSP not left in report-only mode	KEUR-NODE-363 KEUR-NODE-363b
+D09-017	C40	CWE-693	CSP names a report endpoint	KEUR-NODE-364
+D09-023	C40	CWE-693	CSP object-src none and base-uri	WEB-SEC-366 WEB-SEC-366b WEB-SEC-366c
+D09-048	C40	CWE-693	Cross-Origin-Resource-Policy same-site or same-origin	KEUR-NODE-360 KEUR-NODE-362
+D09-003	C40	CWE-693	Helmet registered first without disabled headers	KEUR-NODE-370 KEUR-NODE-360
+D09-004	C40	CWE-693	Helmet protections not disabled	KEUR-NODE-360
+D09-025	C40	CWE-319	CSP upgrade-insecure-requests	WEB-SEC-367
+D09-052	C40	CWE-693	X-Download-Options noopen kept	KEUR-NODE-360
+D09-053	C40	CWE-693	X-Permitted-Cross-Domain-Policies none	KEUR-NODE-361

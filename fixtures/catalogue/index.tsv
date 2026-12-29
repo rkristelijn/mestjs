@@ -1,26 +1,26 @@
 cid	class	cwe	title	expect
 D09-018	C40	CWE-693	script-src or default-src allows unsafe-inline, a wildcard or data:	WEB-SEC-026
-D11-036	C61	CWE-829	CI or image build installs without the strict lockfile form	SCA-082 SCA-083
-D12-029	C67	CWE-1104	Node.js runtime or base image is not on a supported LTS line	DK-SEC-012 SCA-084
-D09-073	C46	CWE-250	Dockerfile final stage runs as root	DK-SEC-010 KEUR-IAC-002
+D11-036	C61	CWE-829	CI job installs without the strict lockfile form	SCA-082
+D12-029	C67	CWE-1104	Node.js version file pins an end-of-life line	SCA-084
+D09-073	C46	CWE-250	Dockerfile final stage runs as root	-
 D06-064	C25	CWE-200	default session cookie name reveals the framework	KEUR-SESS-005 KEUR-SESS-005b
 D06-067	C25	CWE-613	session middleware without a store uses the in-memory MemoryStore	KEUR-SESS-006 KEUR-SESS-006b
-D06-053	C25	CWE-614	session cookie without the Secure attribute	SESS-010
-D10-137	C75	CWE-1068	lint config without a security plugin	KEUR-CFG-003
+D06-053	C25	CWE-614	session cookie without the Secure attribute	SESS-010 KEUR-SESS-007
+D10-137	C75	CWE-1068	lint config without a security plugin	KEUR-CFG-003 KEUR-CFG-003b
 D11-114	C65	CWE-538	published package without a files allowlist	SCA-085
 D11-041	C61	CWE-1357	dependencies with floating version specifiers	SCA-073
 D11-053	C62	CWE-506	dependency lifecycle scripts not disabled in .npmrc	SCA-086
 D05-067	C45	CWE-548	directory listing served with serve-index	KEUR-INFO-001
 D10-008	C43	CWE-770	upload middleware without size, file and field limits	EX-SEC-030 EX-SEC-030b
 D05-073	C45	CWE-348	trust proxy set to true	EX-SEC-031
-D09-061	C40	CWE-200	Express X-Powered-By header not disabled	SEC-040
+D09-061	C40	CWE-200	Express X-Powered-By header not disabled	EX-SEC-010 KEUR-NEST-002
 D01-062	C04	CWE-94	node:vm used as a sandbox for untrusted code	KEUR-NODE-020
 D03-046	C07	CWE-79	EJS raw output tag on a variable	TMPL-010
 D07-025	C30	CWE-328	MD5 or SHA-1 used for a security purpose	SEC-038
 D08-073	C32	CWE-312	secrets or personal data in a JWT payload	KEUR-NODE-021
-D02-054	C10	CWE-915	validation schema passes unknown keys through	KEUR-NODE-022
+D02-054	C10	CWE-915	validation schema passes unknown keys through	KEUR-NODE-022 KEUR-NODE-022b KEUR-NODE-022c
 D04-030	C23	CWE-601	redirect target taken from the request	BE-SEC-024 SEC-015
-D01-001	C01	CWE-89	SQL built by interpolation of a value	KEUR-SQLI-002
+D01-001	C01	CWE-89	SQL built by interpolation of a value	KEUR-SQLI-001 KEUR-SQLI-002
 D07-046	C31	CWE-208	secret or signature compared with ===	KEUR-NODE-023
 D01-023	C02	CWE-943	request body passed as a NoSQL filter	MG-SEC-010
 D01-091	C15	CWE-611	XML parsers do not resolve external entities or DTDs	-

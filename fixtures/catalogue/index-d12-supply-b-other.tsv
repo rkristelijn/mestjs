@@ -1,0 +1,8 @@
+cid	class	cwe	title	expect
+D12-008	C66	CWE-1357	pnpm trustPolicy no-downgrade	SCA-420
+D12-025	C68	CWE-829	pnpm blocks exotic subdeps	SCA-421 SCA-421b
+D12-023	C68	CWE-829	No git or tarball dependency specs	SCA-422 SCA-422b
+D12-075	C83	CWE-1059	License file and SPDX license	SCA-423 SCA-423b
+D12-071	C83	CWE-693	security.txt present and metafiles clean	WEB-SEC-420 WEB-SEC-420b WEB-SEC-421
+D12-036	C67	CWE-477	No findDOMNode	RCT-SEC-420
+D12-037	C67	CWE-477	No legacy lifecycle methods	-

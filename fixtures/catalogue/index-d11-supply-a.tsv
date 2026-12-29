@@ -1,0 +1,9 @@
+cid	class	cwe	title	expect
+D11-100	C64	CWE-1357	Minimum release age for all package managers	SCA-400 SCA-401
+D11-101	C64	CWE-1357	npm min-release-age	SCA-400 SCA-401
+D11-102	C64	CWE-1357	pnpm and Yarn release age gate	SCA-400 SCA-400b
+D11-048	C61	CWE-319	No plain http or TLS off in install config	SCA-402
+D11-056	C62	CWE-829	pnpm build script allowlist	SCA-403
+D11-062	C62	CWE-829	No unpinned npx or npm exec	SCA-404
+D11-010	C60	CWE-1104	Reviewed overrides for vulnerable transitives	SCA-405
+D11-015	C60	CWE-1104	Front-end libraries free of known advisories	SCA-406

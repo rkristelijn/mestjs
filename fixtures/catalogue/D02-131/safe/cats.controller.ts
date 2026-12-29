@@ -1,4 +1,4 @@
-// catalogue D02-131, safe form: pipe bound on the controller with UsePipes.
+// catalogue D02-131, safe form: pipe bound on the controller with UsePipes (no bootstrap file here).
 import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { CreateCatDto } from './create-cat.dto';
 

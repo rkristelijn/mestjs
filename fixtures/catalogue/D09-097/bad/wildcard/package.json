@@ -1,0 +1,6 @@
+{
+  "name": "app",
+  "scripts": {
+    "start": "node --permission --allow-fs-read=* --allow-fs-write=* server.js"
+  }
+}
