@@ -61,7 +61,12 @@ else
   ( cd "$ROOT" && for d in */bad */safe; do [[ -d "$d" ]] && printf '%s\n' "$d"; done ) > "$tmp/halves"
 fi
 export KEUR_HOME="$run_home" KEUR_RULES_DIRS="$RULES" BIN ROOT
-xargs -P 8 -I{} bash -c 'cd "$ROOT" && files=$(find "{}" -type f | sort) && [[ -n "$files" ]] && "$BIN" --files package.json $files 2>/dev/null || true' < "$tmp/halves" |
+# One output file per folder: 8 parallel keur-rules writing to one shared pipe can interleave
+# their lines halfway (each flushes in buffer-sized chunks), which breaks the JSON for jq.
+export OUT="$tmp/out"
+mkdir -p "$OUT"
+xargs -P 8 -I{} bash -c 'cd "$ROOT" && files=$(find "{}" -type f | sort) && [[ -n "$files" ]] && "$BIN" --files package.json $files > "$OUT/$(printf "%s" "{}" | tr "/" "_").jsonl" 2>/dev/null || true' < "$tmp/halves"
+find "$OUT" -name '*.jsonl' -exec cat {} + |
   jq -r 'select(.file != null) | (.file | split("/")) as $p
          | select(($p | length) >= 3 and ($p[1] == "bad" or $p[1] == "safe"))
          | ["F", $p[0], $p[1], ($p[2:] | join("/")), .rule, (.category // "")] | @tsv' 2>/dev/null |
