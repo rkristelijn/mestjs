@@ -241,6 +241,8 @@ that, documented in **`docs/nodesec.md`**:
 - `docs/check-catalogue/` — 1532 checkable items for TypeScript, Node.js, npm, React,
   Next.js, NestJS and Express, merged from about 50 sources with their detection method;
   `coverage.md` shows which classes have no fixture yet.
+- `fixtures/catalogue/` — bad and safe fixture pairs for catalogue items, measured with
+  `./verify-catalogue.sh` (TP when a keur rule tells bad from safe, FN when none does).
 
 ```bash
 ./list-intentional.sh --count   # every annotated flaw, counted per app

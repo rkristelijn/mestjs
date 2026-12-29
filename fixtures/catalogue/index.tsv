@@ -1,0 +1,25 @@
+cid	class	cwe	title	expect
+D09-018	C40	CWE-693	script-src or default-src allows unsafe-inline, a wildcard or data:	-
+D11-036	C61	CWE-829	CI or image build installs without the strict lockfile form	-
+D12-029	C67	CWE-1104	Node.js runtime or base image is not on a supported LTS line	-
+D09-073	C46	CWE-250	Dockerfile final stage runs as root	DK-SEC-010 KEUR-IAC-002
+D06-064	C25	CWE-200	default session cookie name reveals the framework	-
+D06-067	C25	CWE-613	session middleware without a store uses the in-memory MemoryStore	-
+D06-053	C25	CWE-614	session cookie without the Secure attribute	SESS-010
+D10-137	C75	CWE-1068	lint config without a security plugin	-
+D11-114	C65	CWE-538	published package without a files allowlist	-
+D11-041	C61	CWE-1357	dependencies with floating version specifiers	SCA-073
+D11-053	C62	CWE-506	dependency lifecycle scripts not disabled in .npmrc	-
+D05-067	C45	CWE-548	directory listing served with serve-index	KEUR-INFO-001
+D10-008	C43	CWE-770	upload middleware without size, file and field limits	-
+D05-073	C45	CWE-348	trust proxy set to true	-
+D09-061	C40	CWE-200	Express X-Powered-By header not disabled	SEC-040
+D01-062	C04	CWE-94	node:vm used as a sandbox for untrusted code	-
+D03-046	C07	CWE-79	EJS raw output tag on a variable	TMPL-010
+D07-025	C30	CWE-328	MD5 or SHA-1 used for a security purpose	SEC-038
+D08-073	C32	CWE-312	secrets or personal data in a JWT payload	-
+D02-054	C10	CWE-915	validation schema passes unknown keys through	-
+D04-030	C23	CWE-601	redirect target taken from the request	BE-SEC-024 SEC-015
+D01-001	C01	CWE-89	SQL built by interpolation of a value	KEUR-SQLI-002
+D07-046	C31	CWE-208	secret or signature compared with ===	-
+D01-023	C02	CWE-943	request body passed as a NoSQL filter	MG-SEC-010

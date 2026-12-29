@@ -62,6 +62,9 @@ ESLint plugins), vulnerable training apps and keur's research lists.
   `lint (typed)` belongs in typescript-eslint configuration, `flow` needs a SAST
   taint query (keur only for the simple shapes), `review` goes into an AI review
   instruction, `dynamic` and `runtime header` need a running app (ZAP, e2e).
+- For a static item, add a bad and safe pair under `fixtures/catalogue/<cid>/` and run
+  `./verify-catalogue.sh`: it shows whether an existing keur rule already detects it (TP)
+  or a rule has to be written (FN). See `fixtures/catalogue/readme.md`.
 - Plant the flaw with the usual convention (`KEUR-EXPECT`, `INTENTIONAL (<rule>)`, an
   `@id` with an exploit test, a safe counterpart) and cite the catalogue id in the
   annotation, for example `catalogue D01-008`.
