@@ -1,0 +1,10 @@
+cid	class	cwe	title	expect
+D01-017	C01	CWE-89	Sequelize query and literal without built strings	KEUR-SQLI-001 SEC-041 KEUR-SQLI-010
+D01-018	C01	CWE-89	Request data not in knex raw, whereRaw or fromRaw	SEC-041 KEUR-SQLI-010
+D01-006	C01	CWE-89	ORM raw queries without interpolated user input	KEUR-SQLI-002 KEUR-SQLI-011
+D01-013	C01	CWE-89	Prisma.raw and faked tagged templates	KEUR-SQLI-002 KEUR-SQLI-011
+D02-067	C12	CWE-93	Mail fields without CR LF	SEC-041 KEUR-NODE-024
+D02-070	C12	CWE-644	Host header validated against allow-list	KEUR-NODE-025
+D04-035	C23	CWE-644	Absolute URL built from Host header	KEUR-NODE-025
+D03-069	C07	CWE-79	Inline script data serialized safely	SEC-041 KEUR-NODE-026
+D05-066	C45	CWE-749	Only needed HTTP methods accepted	KEUR-NODE-027
