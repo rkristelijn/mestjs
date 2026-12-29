@@ -1,0 +1,3 @@
+# catalogue D12-071, bad form. INTENTIONAL (CWE-693): expired and no Contact field.
+Expires: 2020-01-01T00:00:00.000Z
+Policy: https://example.invalid/security-policy

@@ -1,0 +1,5 @@
+# catalogue D05-016, bad form. INTENTIONAL (CWE-918): container on host network.
+services:
+  api:
+    image: example.invalid/api:1
+    network_mode: host

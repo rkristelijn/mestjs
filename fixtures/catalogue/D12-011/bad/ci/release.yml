@@ -1,0 +1,14 @@
+# catalogue D12-011, bad form. INTENTIONAL (CWE-494): release assets unsigned.
+name: release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm pack
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: '*.tgz'

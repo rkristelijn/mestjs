@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["--no", "--offline", "some-mcp-server@1.4.2"]
+    }
+  }
+}

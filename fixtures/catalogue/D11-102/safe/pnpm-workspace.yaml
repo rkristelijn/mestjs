@@ -1,0 +1,6 @@
+# catalogue D11-102, safe form: one day gate and a short exclude list.
+packages:
+  - "apps/*"
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - "@acme/design-tokens"

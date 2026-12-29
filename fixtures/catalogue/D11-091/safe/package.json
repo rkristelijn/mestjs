@@ -1,0 +1,8 @@
+{
+  "name": "@acme/utils",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@acme/billing-core": "^2.1.0"
+  }
+}

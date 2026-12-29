@@ -1,0 +1,6 @@
+<!-- catalogue D12-071, safe form: sitemap lists public URLs only. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.invalid/</loc></url>
+  <url><loc>https://example.invalid/about</loc></url>
+  <url><loc>https://example.invalid/contact</loc></url>
+</urlset>

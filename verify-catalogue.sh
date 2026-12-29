@@ -60,7 +60,10 @@ KEUR_RULES_DIRS="$RULES" "$BIN" --dir "$ROOT" 2>/dev/null |
   sort > "$tmp/files"
 
 only=" ${ONLY[*]:-} "
-cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v files="$FILES" -v only="$only" -v idxfile="$ROOT/index.tsv" '
+# all index files: index.tsv plus index-<owner>.tsv per contributor, so parallel work does not
+# conflict in one file; header once, first row per cid wins
+awk -F"\t" 'FNR == 1 { if (!h++) print; next } !seen[$1]++' "$ROOT"/index*.tsv > "$tmp/index"
+cat "$tmp/found" "$tmp/files" | awk -F'\t' -v check="$CHECK" -v tsv="$TSV" -v files="$FILES" -v only="$only" -v idxfile="$tmp/index" '
   function isq(c) { return c ~ /^(quality|build|style|performance|reliability|architecture|docs|correctness|best-practice|antipattern|observability|deprecated|inclusivity)$/ }
   $1 == "F" { hit[$2, $3, $4, $5] = 1; rules[$2, $3] = rules[$2, $3] " " $5; cat[$5] = $6; next }
   $1 == "L" { nf[$2, $3]++; fl[$2, $3, nf[$2, $3]] = $4; next }

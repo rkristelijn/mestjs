@@ -1,0 +1,11 @@
+# catalogue D12-014, bad form. INTENTIONAL (CWE-1357): release job builds no SBOM.
+stages: [build, release]
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+release:
+  stage: release
+  script:
+    - npm publish

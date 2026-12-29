@@ -1,0 +1,7 @@
+# catalogue D10-033, bad form. INTENTIONAL (CWE-770): no memory, cpu or pid limits, restart always.
+services:
+  api:
+    image: example.invalid/api:1.0
+    restart: always
+    ports:
+      - "3000:3000"

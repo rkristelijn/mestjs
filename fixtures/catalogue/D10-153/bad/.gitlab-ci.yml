@@ -1,0 +1,7 @@
+# catalogue D10-153, bad form. INTENTIONAL (CWE-1127): Dockerfile and k8s yaml are never scanned.
+stages: [build]
+build:
+  stage: build
+  image: docker:24
+  script:
+    - docker build -t example.invalid/api:ci .

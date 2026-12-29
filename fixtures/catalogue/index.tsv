@@ -23,3 +23,282 @@ D04-030	C23	CWE-601	redirect target taken from the request	BE-SEC-024 SEC-015
 D01-001	C01	CWE-89	SQL built by interpolation of a value	KEUR-SQLI-002
 D07-046	C31	CWE-208	secret or signature compared with ===	KEUR-NODE-023
 D01-023	C02	CWE-943	request body passed as a NoSQL filter	MG-SEC-010
+D01-091	C15	CWE-611	XML parsers do not resolve external entities or DTDs	-
+D01-003	C01	CWE-89	Values bound with placeholders and a values array	-
+D01-037	C03	CWE-78	spawn and spawnSync without shell option	-
+D01-044	C03	CWE-78	Library functions instead of shelling out	-
+D01-054	C04	CWE-95	Strict mode and no eval where JSON.parse would do	-
+D01-055	C04	CWE-95	eval only with a string literal	-
+D01-090	C11	CWE-502	Serialized data signed and verified before parsing	-
+D01-095	C15	CWE-611	sax doctype handling reviewed	-
+D01-024	C02	CWE-943	MongoDB query values checked for primitive type	-
+D01-082	C08	CWE-1336	No templates compiled from untrusted strings	-
+D01-008	C01	CWE-89	Table, column and sort inputs mapped through allowlist	-
+D01-041	C03	CWE-88	Command arguments cannot be read as options	-
+D01-017	C01	CWE-89	Sequelize query and literal without built strings	-
+D01-025	C02	CWE-943	MongoDB $where without request values	-
+D01-092	C15	CWE-611	libxmljs parseXml without noent true on request data	-
+D01-006	C01	CWE-89	ORM raw queries without interpolated user input	-
+D01-009	C01	CWE-89	Hand-written escaping is not the SQL injection defense	-
+D01-013	C01	CWE-89	Prisma.raw and faked tagged templates	-
+D01-018	C01	CWE-89	Request data not in knex raw, whereRaw or fromRaw	-
+D01-038	C03	CWE-78	shelljs exec without non-literal commands	-
+D01-052	C04	CWE-95	No implied eval	-
+D01-061	C04	CWE-94	Dynamic method lookup restricted to an allowlist	-
+D01-063	C04	CWE-94	Request data not in vm run or compile functions	-
+D01-065	C04	CWE-94	Request data not executed by vm2	-
+D01-066	C04	CWE-94	Request data not used as vm sandbox or context	-
+D01-067	C04	CWE-94	Request data not run through the sandbox package	-
+D01-083	C08	CWE-22	res.render view fixed or allowlisted, locals field by field	-
+D01-093	C15	CWE-611	node-expat not fed request data	-
+D01-094	C15	CWE-611	xml2json toJson not used on request data	-
+D02-034	C09	CWE-1321	Built-in prototypes frozen	-
+D02-035	C09	CWE-1321	Node started with --disable-proto	-
+D02-051	C10	CWE-915	Nest DTO and strict ValidationPipe	-
+D02-135	C71	CWE-20	DTOs are classes imported by value	-
+D02-101	C71	CWE-434	Upload verified by magic bytes	-
+D02-064	C12	CWE-174	Decode once before validation	-
+D02-085	C13	CWE-1333	Simple string routes	-
+D02-107	C71	CWE-1284	Numeric input validated and range checked	-
+D02-110	C71	CWE-436	Content-Type required, 415 otherwise	-
+D02-119	C71	CWE-185	Regex anchored and grouped	-
+D02-024	C09	CWE-1321	No untrusted object into recursive merge	-
+D02-063	C12	CWE-113	No CR LF NUL in response headers	-
+D02-075	C14	CWE-843	Query value not assumed to be a string	-
+D02-092	C71	CWE-20	Server action arguments validated	-
+D02-006	C06	CWE-22	Generated upload storage name	-
+D02-011	C06	CWE-434	Uploads outside static directory	-
+D02-079	C13	CWE-1333	No backtracking regex on request data	-
+D02-003	C06	CWE-22	path.join values checked for traversal	-
+D02-013	C06	CWE-22	Archive entry names validated	-
+D02-021	C06	CWE-22	Paths and redirects from allowlists	-
+D02-067	C12	CWE-93	Mail fields without CR LF	-
+D02-098	C71	CWE-20	Queue and webhook data validated	-
+D02-131	C71	CWE-20	ValidationPipe bound globally	-
+D02-002	C06	CWE-22	fs without non-static path	-
+D02-004	C06	CWE-22	sendFile with constant root	-
+D02-026	C09	CWE-1321	Recursive merge skips dangerous keys	-
+D02-029	C09	CWE-915	No request data as property or header name	-
+D02-031	C09	CWE-1321	Map and Object.hasOwn for dictionaries	-
+D02-044	C10	CWE-915	Registration forces lowest role	-
+D02-058	C10	CWE-200	Responses return only needed fields	-
+D02-062	C12	CWE-134	No untrusted format strings	-
+D02-070	C12	CWE-644	Host header validated against allow-list	-
+D02-106	C71	CWE-1236	CSV cells neutralised	-
+D02-112	C71	CWE-20	GraphQL inputs typed and parameterised	-
+D03-071	C07	CWE-79	Markdown and user CSS sanitized	-
+D03-019	C07	CWE-79	dangerouslySetInnerHTML flagged for review	-
+D03-057	C07	CWE-79	Template escapeMarkup not disabled	-
+D03-076	C07	CWE-79	Echoed responses carry non-HTML content type	-
+D03-025	C07	CWE-79	javascript: URL literal in JSX link	-
+D03-047	C07	CWE-79	Handlebars and Mustache unescaped variables	-
+D03-048	C07	CWE-79	Pug unescaped output	-
+D03-067	C07	CWE-79	Vue v-html with untrusted data	-
+D03-068	C07	CWE-79	serialize-javascript unsafe true	-
+D03-072	C07	CWE-79	User SVG and HTML cannot run script	-
+D03-081	C07	CWE-79	jQuery html setter with non-literal	-
+D03-088	C07	CWE-79	Single character string replace escaping	-
+D03-090	C07	CWE-79	Non-recursive replace removal of patterns	-
+D03-100	C07	CWE-79	AngularJS strict contextual escaping on	-
+D03-034	C07	CWE-79	Context specific output encoding	-
+D03-013	C07	CWE-79	Allowlist sanitizer before DOM sink	-
+D03-037	C07	CWE-79	Request data written to response	-
+D03-069	C07	CWE-79	Inline script data serialized safely	-
+D03-094	C07	CWE-79	DomSanitizer bypass with user data	-
+D03-111	C07	CWE-79	DOM clobbering avoided	-
+D04-053	C20	CWE-639	Sequential primary keys exposed as public ids	-
+D04-078	C21	CWE-285	Authorization missing on some HTTP methods	-
+D04-023	C22	CWE-352	CSRF middleware before method-override	-
+D04-004	C22	CWE-352	CSRF exclusion by predicate on raw URL	-
+D04-006	C22	CWE-352	State change during render or in GET handler	-
+D04-009	C22	CWE-352	CSRF token only in cookie or insecure csurf cookie mode	-
+D04-038	C23	CWE-601	Redirect validated by string match	-
+D04-075	C21	CWE-862	Guard or middleware allows when no rule matches	-
+D04-099	C21	CWE-285	GraphQL resolvers without object or field authorization	-
+D04-122	C76	CWE-436	Path matching mismatch in URL guards	-
+D04-046	C20	CWE-639	Object owner taken from client-supplied id	-
+D04-041	C23	CWE-601	Client-side navigation to unvalidated target	-
+D04-070	C21	CWE-807	Role or admin flag from client-controlled value	-
+D04-081	C21	CWE-552	Private files served by static mount	-
+D04-115	C21	CWE-862	Server action without authorization	-
+D04-035	C23	CWE-644	Absolute URL built from Host header	-
+D04-047	C20	CWE-639	Tenant id from client-supplied value	-
+D04-074	C21	CWE-807	Authorization decision from searchParams or params	-
+D05-064	C45	CWE-200	Management and debug endpoints not exposed	-
+D05-008	C24	CWE-918	HTTP clients do not follow redirects, no raw relay	-
+D05-016	C24	CWE-918	Egress deny-by-default and metadata hardening	-
+D05-062	C45	CWE-489	Demo, test and sample routes and files removed	-
+D05-066	C45	CWE-749	Only needed HTTP methods accepted	-
+D05-069	C45	CWE-530	No backup, dump or env files in web roots	-
+D05-072	C45	CWE-1104	No dev dependencies or test code in production builds	-
+D05-051	C41	CWE-942	CORS methods, headers, max-age and expose narrow	-
+D05-068	C45	CWE-538	No .git directory in artifacts or served	-
+D05-089	C84	CWE-200	GraphQL introspection and playground disabled	-
+D05-092	C84	CWE-400	GraphQL depth, complexity limits	-
+D05-095	C84	CWE-770	GraphQL batching and aliases limited	-
+D05-065	C45	CWE-200	API documentation endpoints protected	-
+D05-063	C45	CWE-1059	Old API versions and legacy routes not reachable	-
+D05-003	C24	CWE-918	GraphQL resolver args not used as request URL	-
+D05-018	C24	CWE-918	Request data not passed to Puppeteer	-
+D05-024	C24	CWE-918	Request data not passed to PhantomJS	-
+D05-026	C24	CWE-918	Request data not passed to wkhtmltoimage	-
+D05-028	C24	CWE-918	Request data not passed to wkhtmltopdf	-
+D06-002	C27	CWE-307	Login failures limited per account and IP	-
+D06-005	C27	CWE-770	Rate limiter on expensive routes	-
+D06-066	C25	CWE-613	Session idle timeout and absolute lifetime	-
+D06-015	C27	CWE-348	Client IP from trusted proxy data	-
+D06-097	C26	CWE-613	JWT revocation path	-
+D06-024	C27	CWE-799	Limits on sensitive business flows	-
+D06-058	C25	CWE-614	Session cookie __Host- prefix	-
+D06-114	C26	CWE-287	Authorization server PKCE and grants	-
+D06-037	C27	CWE-640	Reset tokens random, hashed, single use	-
+D06-035	C27	CWE-640	No security questions for recovery	-
+D06-094	C26	CWE-345	JWT issuer and audience verified	-
+D06-102	C26	CWE-922	Tokens not in browser storage	-
+D06-013	C27	CWE-348	Trust proxy not true	-
+D06-017	C27	CWE-204	Generic login failure message	-
+D06-032	C27	CWE-308	OTP window and backup codes	-
+D06-060	C25	CWE-1275	Session cookie sets domain	-
+D06-061	C25	CWE-1275	Session cookie sets path	-
+D06-062	C25	CWE-613	Session cookie sets expiry	-
+D06-068	C25	CWE-598	Session id only from cookie	-
+D06-084	C26	CWE-347	JWT algorithms exclude none	-
+D06-098	C26	CWE-613	express-jwt isRevoked	-
+D06-103	C26	CWE-200	jose sign payload not whole parameter	-
+D06-110	C26	CWE-285	Audience and scope checked	-
+D06-016	C27	CWE-204	Identical answers for known and unknown accounts	-
+D06-070	C25	CWE-613	Logout destroys server session	-
+D06-087	C26	CWE-347	Verify, not only decode	-
+D06-090	C26	CWE-347	Keys not from token header	-
+D06-107	C26	CWE-345	ID token validation	-
+D07-034	C30	CWE-326	Key strength minimums	-
+D07-011	C28	CWE-916	bcrypt cost and salt	-
+D07-041	C30	CWE-327	TLS server minimum version	-
+D07-044	C30	CWE-798	Next.js Server Actions key	-
+D07-070	C33	CWE-798	Signed cookie secret literal	-
+D07-001	C28	CWE-521	Password policy	-
+D07-003	C28	CWE-257	Password not altered before hashing	-
+D07-038	C30	CWE-327	Home-made cryptography	-
+D07-004	C28	CWE-258	bcrypt 72-byte limit	-
+D07-010	C28	CWE-916	scrypt parameters	-
+D07-012	C28	CWE-916	PBKDF2 iterations	-
+D07-018	C29	CWE-338	pseudoRandomBytes	-
+D07-032	C30	CWE-310	GCM auth tag length	-
+D07-043	C30	CWE-327	Sequelize weak TLS version	-
+D07-054	C42	CWE-295	Sequelize certificate validation	-
+D07-066	C33	CWE-798	express-jwt literal secret	-
+D07-030	C30	CWE-329	IV and nonce reuse	-
+D07-026	C30	CWE-327	Broken algorithms	-
+D07-006	C28	CWE-328	MD5 for passwords	-
+D07-008	C28	CWE-916	Argon2 configuration	-
+D07-013	C28	CWE-916	bcrypt pre-hash	-
+D07-020	C29	CWE-330	Session id generation	-
+D07-064	C33	CWE-798	jsonwebtoken literal secret	-
+D07-069	C33	CWE-798	Passport literal secret	-
+D08-086	C32	CWE-524	Sensitive responses lack Cache-Control no-store	-
+D08-082	C32	CWE-319	Server reachable over plain http without TLS	-
+D08-026	C35	CWE-209	No error middleware registered after routes	-
+D08-077	C32	CWE-319	Sensitive traffic over unencrypted URLs	-
+D08-047	C35	CWE-538	Static serving of source, config or home directory	-
+D08-084	C32	CWE-348	Express trust proxy set to true	-
+D08-117	C72	CWE-200	Next experimental taint not enabled	-
+D08-089	C32	CWE-200	Sensitive form fields allow autocomplete or use text type	-
+D08-094	C32	CWE-359	Personal data sent to third-party APIs	-
+D08-003	C50	CWE-778	Failed logins not logged or password logged	-
+D08-006	C50	CWE-778	console.log instead of structured logger	-
+D08-009	C50	CWE-209	5xx response without opaque reference	-
+D08-049	C35	CWE-1295	Default session cookie name	-
+D08-052	C35	CWE-125	Buffer noAssert flag	-
+D08-055	C32	CWE-200	Secret entity columns not excluded	-
+D08-057	C32	CWE-200	Raw @Res() bypasses Nest serialization	-
+D08-063	C32	CWE-200	Server action closure holds secret	-
+D08-081	C32	CWE-319	gRPC insecure credentials	-
+D08-054	C32	CWE-213	Whole entity returned in response	-
+D08-075	C32	CWE-598	Credentials in URL query string	-
+D08-115	C72	CWE-200	Server-only module missing or imported by client	-
+D08-059	C32	CWE-200	Whole user object passed to client component	-
+D09-008	C40	CWE-693	Core security header set and no-store on API	-
+D09-019	C40	CWE-693	No unsafe-eval in enforced CSP	-
+D09-022	C40	CWE-693	Baseline CSP directives	-
+D09-031	C40	CWE-79	Trusted Types enforced via CSP	-
+D09-046	C40	CWE-693	Cross-Origin-Opener-Policy same-origin	-
+D09-051	C40	CWE-693	X-DNS-Prefetch-Control off	-
+D09-083	C46	CWE-829	Base images pinned by digest	-
+D09-097	C49	CWE-250	Node permission model with narrow allow lists	-
+D09-101	C80	CWE-250	Restricted database account	-
+D09-106	C80	CWE-732	Private cloud storage buckets	-
+D09-016	C40	CWE-693	CSP not left in report-only mode	-
+D09-017	C40	CWE-693	CSP names a report endpoint	-
+D09-023	C40	CWE-693	CSP object-src none and base-uri	-
+D09-047	C40	CWE-693	Cross-Origin-Embedder-Policy where isolation needed	-
+D09-048	C40	CWE-693	Cross-Origin-Resource-Policy same-site or same-origin	-
+D09-079	C46	CWE-668	Published ports bound to loopback	-
+D09-085	C46	CWE-1104	Supported scanned base image	-
+D09-088	C46	CWE-405	Container starts node directly or via init	-
+D09-089	C46	CWE-798	No secrets baked into image	-
+D09-096	C46	CWE-250	Hardened dev container	-
+D09-026	C40	CWE-330	Fresh CSP nonce per response	-
+D09-003	C40	CWE-693	Helmet registered first without disabled headers	-
+D09-004	C40	CWE-693	Helmet protections not disabled	-
+D09-054	C40	CWE-79	X-XSS-Protection absent or 0	-
+D09-025	C40	CWE-319	CSP upgrade-insecure-requests	-
+D09-052	C40	CWE-693	X-Download-Options noopen kept	-
+D09-053	C40	CWE-693	X-Permitted-Cross-Domain-Policies none	-
+D10-026	C43	CWE-400	HTTP server request, header and idle timeouts	-
+D10-023	C43	CWE-770	Rate limiting on public and login routes	-
+D10-033	C43	CWE-770	Container memory, CPU and pid limits	-
+D10-051	C44	CWE-732	Upload dirs not world-writable, non-root user	-
+D10-082	C73	CWE-710	Strict mode enabled	-
+D10-090	C73	CWE-710	tsconfig strict on after extends	-
+D10-091	C73	CWE-710	Effective tsconfig not weakened by child	-
+D10-092	C73	CWE-710	noImplicitAny not disabled	-
+D10-112	C73	CWE-1104	Erasable syntax only for type stripping	-
+D10-145	C75	CWE-1127	Semgrep rules run in project and CI	-
+D10-153	C75	CWE-1127	Dockerfile and yaml misconfiguration scanning	-
+D10-067	C48	CWE-636	Auth and validation code fails closed	-
+D10-016	C43	CWE-400	Resource-heavy work off the event loop	-
+D10-019	C43	CWE-770	Server-side maximum on page size	-
+D10-028	C43	CWE-770	Third-party responses bounded in size and redirects	-
+D10-049	C44	CWE-367	No check-then-open file race (TOCTOU)	-
+D10-060	C48	CWE-248	Emitters have an error listener	-
+D10-063	C48	CWE-209	Express final error and 404 middleware	-
+D10-064	C48	CWE-209	NestJS global exception filter	-
+D10-048	C44	CWE-362	Atomic check-then-act on shared state	-
+D10-012	C43	CWE-409	Archive extraction limits and path checks	-
+D10-086	C73	CWE-20	No type assertions on untrusted data	-
+D10-017	C43	CWE-834	Loop not bounded by user-controlled length	-
+D10-020	C43	CWE-400	Ajv not built with allErrors true	-
+D11-044	C61	CWE-494	Lockfile hosts and integrity	-
+D11-091	C63	CWE-427	Scoped internal packages routed to private registry	-
+D11-123	C65	CWE-798	OIDC trusted publishing instead of npm token	-
+D11-004	C60	CWE-1104	CI runs and acts on dependency audit	-
+D11-010	C60	CWE-1104	Reviewed overrides for vulnerable transitives	-
+D11-100	C64	CWE-1357	Minimum release age for all package managers	-
+D11-101	C64	CWE-1357	npm min-release-age	-
+D11-102	C64	CWE-1357	pnpm and Yarn release age gate	-
+D11-121	C65	CWE-798	No long-lived or committed npm tokens	-
+D11-016	C60	CWE-1104	Container image scanning in CI	-
+D11-048	C61	CWE-319	No plain http or TLS off in install config	-
+D11-055	C62	CWE-829	LavaMoat allow-scripts allowlist	-
+D11-056	C62	CWE-829	pnpm build script allowlist	-
+D11-061	C62	CWE-829	Install through package firewall or scanner	-
+D11-093	C63	CWE-427	Installs via approved private registry	-
+D11-015	C60	CWE-1104	Front-end libraries free of known advisories	-
+D11-038	C61	CWE-494	CI uses lockfile read-only npm commands	-
+D11-062	C62	CWE-829	No unpinned npx or npm exec	-
+D12-014	C66	CWE-1357	SBOM generated per build	-
+D12-005	C66	CWE-494	Downloads verified by checksum or signature	-
+D12-007	C66	CWE-347	Package signatures verified in CI	-
+D12-009	C66	CWE-1357	npm publish with provenance	-
+D12-045	C74	CWE-16	NODE_ENV=production in deployed image	-
+D12-071	C83	CWE-693	security.txt present and metafiles clean	-
+D12-008	C66	CWE-1357	pnpm trustPolicy no-downgrade	-
+D12-011	C66	CWE-494	Release artifacts signed	-
+D12-023	C68	CWE-829	No git or tarball dependency specs	-
+D12-025	C68	CWE-829	pnpm blocks exotic subdeps	-
+D12-073	C83	CWE-1357	OpenSSF Scorecard runs in CI	-
+D12-075	C83	CWE-1059	License file and SPDX license	-
+D12-036	C67	CWE-477	No findDOMNode	-
+D12-037	C67	CWE-477	No legacy lifecycle methods	-
+D12-082	C82	CWE-1007	No bidi control characters	-
+D12-087	C78	CWE-94	Electron nodeIntegration off	-

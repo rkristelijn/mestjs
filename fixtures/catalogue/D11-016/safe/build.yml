@@ -1,0 +1,9 @@
+# catalogue D11-016, safe form: grype fails the build on high findings.
+on: [push]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app:latest .
+      - run: grype app:latest --fail-on high

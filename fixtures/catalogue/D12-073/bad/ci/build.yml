@@ -1,0 +1,9 @@
+# catalogue D12-073, bad form. INTENTIONAL (CWE-1357): no scorecard run in CI.
+name: build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test

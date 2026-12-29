@@ -1,0 +1,7 @@
+# catalogue D11-016, safe form: trivy fails the pipeline on high findings.
+stages: [build, scan]
+image-scan:
+  stage: scan
+  script:
+    - trivy image --exit-code 1 --severity HIGH,CRITICAL registry.example.invalid/app:$CI_COMMIT_SHA
+    - trivy config .

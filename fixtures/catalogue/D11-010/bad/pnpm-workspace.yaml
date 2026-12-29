@@ -1,0 +1,6 @@
+# catalogue D11-010, bad form. INTENTIONAL (CWE-1104): override swaps in a git source.
+packages:
+  - "apps/*"
+overrides:
+  semver: "git+https://git.example.invalid/fork/node-semver.git#main"
+  lodash: "<4.17.0"

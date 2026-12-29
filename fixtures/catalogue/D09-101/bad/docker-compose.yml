@@ -1,0 +1,7 @@
+# catalogue D09-101, bad form. INTENTIONAL (CWE-250): app runs with root DB user.
+services:
+  api:
+    image: example.invalid/api:1
+    environment:
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD}

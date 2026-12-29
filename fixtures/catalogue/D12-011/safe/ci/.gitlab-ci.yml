@@ -1,0 +1,6 @@
+# catalogue D12-011, safe form: image pushed, then signed with cosign.
+release:
+  script:
+    - docker build -t registry.example.invalid/app:$CI_COMMIT_TAG .
+    - docker push registry.example.invalid/app:$CI_COMMIT_TAG
+    - cosign sign --yes registry.example.invalid/app:$CI_COMMIT_TAG

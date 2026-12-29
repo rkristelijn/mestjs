@@ -1,0 +1,7 @@
+# catalogue D10-145, safe form: semgrep job with the nodejs and typescript rulesets.
+stages: [test]
+semgrep:
+  stage: test
+  image: semgrep/semgrep
+  script:
+    - semgrep ci --config p/nodejs --config p/typescript --error

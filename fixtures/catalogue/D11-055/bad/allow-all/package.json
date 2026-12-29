@@ -1,0 +1,12 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "devDependencies": { "@lavamoat/allow-scripts": "^3.0.0" },
+  "lavamoat": {
+    "allowScripts": {
+      "esbuild": true,
+      "sharp": true,
+      "$unknown-package": true
+    }
+  }
+}

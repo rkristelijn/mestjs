@@ -1,0 +1,7 @@
+# catalogue D11-016, bad form. INTENTIONAL (CWE-1104): image built and pushed unscanned.
+stages: [build]
+image-build:
+  stage: build
+  script:
+    - docker build -t registry.example.invalid/app:$CI_COMMIT_SHA .
+    - docker push registry.example.invalid/app:$CI_COMMIT_SHA

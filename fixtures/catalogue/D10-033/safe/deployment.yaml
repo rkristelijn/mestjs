@@ -1,0 +1,17 @@
+# catalogue D10-033, safe form: requests and limits both set.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          image: example.invalid/api:1.0
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+              cpu: "1"

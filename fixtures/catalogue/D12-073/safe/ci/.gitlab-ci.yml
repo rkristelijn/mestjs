@@ -1,0 +1,6 @@
+# catalogue D12-073, safe form: scorecard CLI runs in CI.
+scorecard:
+  script:
+    - scorecard --repo=$CI_PROJECT_URL --format=json > scorecard.json
+  artifacts:
+    paths: [scorecard.json]

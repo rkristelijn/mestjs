@@ -1,0 +1,6 @@
+{{! catalogue D03-047, safe form: section tags and partial use ampersand-free syntax. }}
+<ul>
+  {{#items}}
+  <li>{{name}} &amp; {{> badge}}</li>
+  {{/items}}
+</ul>

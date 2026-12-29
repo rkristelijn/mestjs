@@ -1,0 +1,7 @@
+{
+  "extends": "@example/tsconfig/strict.json",
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "noImplicitAny": true
+  }
+}

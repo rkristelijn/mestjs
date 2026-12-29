@@ -1,0 +1,10 @@
+# catalogue D12-007, bad form. INTENTIONAL (CWE-347): audit only, no signature check.
+name: build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm audit

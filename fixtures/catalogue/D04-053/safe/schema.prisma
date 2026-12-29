@@ -1,0 +1,6 @@
+// catalogue D04-053, safe form: random uuid as public id.
+model Ticket {
+  id        String   @id @default(uuid())
+  title     String
+  createdAt DateTime @default(now())
+}

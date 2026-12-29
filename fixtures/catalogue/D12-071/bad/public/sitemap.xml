@@ -1,0 +1,6 @@
+<!-- catalogue D12-071, bad form. INTENTIONAL (CWE-200): sitemap lists non-public URLs. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.invalid/</loc></url>
+  <url><loc>https://example.invalid/admin/</loc></url>
+  <url><loc>https://example.invalid/internal/backup/</loc></url>
+</urlset>

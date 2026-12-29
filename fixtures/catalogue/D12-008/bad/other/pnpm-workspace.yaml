@@ -1,0 +1,3 @@
+# catalogue D12-008, bad form. INTENTIONAL (CWE-1357): no trustPolicy set at all.
+packages:
+  - 'apps/*'

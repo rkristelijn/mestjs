@@ -1,0 +1,8 @@
+# catalogue D10-145, bad form. INTENTIONAL (CWE-1127): pipeline has no semgrep job.
+stages: [test]
+test:
+  stage: test
+  image: node:20-alpine
+  script:
+    - npm ci
+    - npm test

@@ -1,0 +1,7 @@
+# catalogue D11-004, safe form: pnpm audit and osv-scanner gate the pipeline.
+stages: [test]
+audit:
+  stage: test
+  script:
+    - pnpm audit --prod
+    - osv-scanner --lockfile=pnpm-lock.yaml

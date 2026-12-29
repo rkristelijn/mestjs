@@ -1,0 +1,17 @@
+# catalogue D12-073, safe form: OpenSSF Scorecard action runs on schedule.
+name: scorecard
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+permissions:
+  security-events: write
+  id-token: write
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ossf/scorecard-action@v2
+        with:
+          results_file: results.sarif
+          results_format: sarif

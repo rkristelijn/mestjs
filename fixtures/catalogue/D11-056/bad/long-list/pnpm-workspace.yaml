@@ -1,0 +1,14 @@
+# catalogue D11-056, bad form. INTENTIONAL (CWE-829): strict builds off, wide allowlist.
+packages:
+  - "apps/*"
+strictDepBuilds: false
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - puppeteer
+  - core-js
+  - node-sass
+  - bcrypt
+  - sqlite3
+  - canvas
+  - fsevents

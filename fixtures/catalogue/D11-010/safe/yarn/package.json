@@ -1,0 +1,9 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "dependencies": { "express": "^4.19.0" },
+  "resolutions": {
+    "semver": "^7.5.2"
+  },
+  "description": "overrides are reviewed; see docs/overrides.md"
+}

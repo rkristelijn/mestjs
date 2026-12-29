@@ -1,0 +1,8 @@
+{
+  "name": "acme-internal-utils",
+  "version": "1.0.0",
+  "private": false,
+  "dependencies": {
+    "acme-billing-core": "^2.1.0"
+  }
+}

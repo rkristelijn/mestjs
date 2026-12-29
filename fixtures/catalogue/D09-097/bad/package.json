@@ -1,0 +1,6 @@
+{
+  "name": "app",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

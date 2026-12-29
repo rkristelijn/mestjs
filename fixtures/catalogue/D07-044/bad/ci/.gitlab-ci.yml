@@ -1,0 +1,8 @@
+# catalogue D07-044, bad form. INTENTIONAL (CWE-798): key literal in build variables.
+build:
+  image: node:20
+  variables:
+    NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  script:
+    - npm ci
+    - npm run build

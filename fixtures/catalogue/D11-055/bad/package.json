@@ -1,0 +1,8 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "dependencies": {
+    "esbuild": "^0.21.0",
+    "sharp": "^0.33.0"
+  }
+}

@@ -1,0 +1,4 @@
+# catalogue D11-100, bad form. INTENTIONAL (CWE-1357): release age gate disabled.
+packages:
+  - "apps/*"
+minimumReleaseAge: 0

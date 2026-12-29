@@ -1,0 +1,8 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "homepage": "http://example.invalid/demo",
+  "dependencies": {
+    "internal-lib": "https://files.example.invalid/internal-lib-1.0.0.tgz"
+  }
+}

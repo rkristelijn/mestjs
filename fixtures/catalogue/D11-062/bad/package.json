@@ -1,0 +1,8 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "npx eslint .",
+    "scaffold": "npx -y create-widget my-app"
+  }
+}

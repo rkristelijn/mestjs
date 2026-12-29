@@ -1,0 +1,9 @@
+# catalogue D12-007, safe form: image signature verified with cosign before deploy.
+name: deploy
+on: [workflow_dispatch]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: cosign verify --certificate-identity-regexp 'example.invalid' --certificate-oidc-issuer https://token.actions.example.invalid registry.example.invalid/app:1.0
+      - run: ./deploy.sh

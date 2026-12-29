@@ -1,0 +1,10 @@
+# catalogue D05-016, safe form: container on a private bridge network.
+services:
+  api:
+    image: example.invalid/api:1
+    networks:
+      - backend
+networks:
+  backend:
+    driver: bridge
+    internal: true

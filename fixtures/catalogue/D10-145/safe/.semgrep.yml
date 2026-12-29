@@ -1,0 +1,7 @@
+# catalogue D10-145, safe form: project semgrep rule for outbound request SSRF.
+rules:
+  - id: example-ssrf-axios-user-url
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Request URL built from user input
+    pattern: axios.get($REQ.query.$X)

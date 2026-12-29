@@ -1,0 +1,16 @@
+# catalogue D11-123, safe form: OIDC publish, other secret is unrelated to npm.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm publish --provenance
+      - run: ./notify.sh
+        env:
+          SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}

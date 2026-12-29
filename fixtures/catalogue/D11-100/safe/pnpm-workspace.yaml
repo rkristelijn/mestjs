@@ -1,0 +1,6 @@
+# catalogue D11-100, safe form: seven day gate with one short reviewed exclude.
+packages:
+  - "apps/*"
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - "@acme/*"

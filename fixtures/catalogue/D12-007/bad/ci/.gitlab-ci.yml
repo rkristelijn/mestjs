@@ -1,0 +1,5 @@
+# catalogue D12-007, bad form. INTENTIONAL (CWE-347): install without signature check.
+build:
+  script:
+    - npm ci
+    - npm run build

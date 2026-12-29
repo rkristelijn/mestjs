@@ -1,0 +1,19 @@
+# catalogue D12-011, safe form: tarball signed with cosign and SBOM attached.
+name: release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm pack
+      - run: cosign sign-blob --yes --bundle app.sigstore.json *.tgz
+      - run: npm sbom --sbom-format spdx > app.spdx.json
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.tgz
+            app.sigstore.json
+            app.spdx.json

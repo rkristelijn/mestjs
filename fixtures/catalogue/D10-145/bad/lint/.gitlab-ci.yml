@@ -1,0 +1,8 @@
+# catalogue D10-145, bad form. INTENTIONAL (CWE-1127): only eslint runs, no semgrep ruleset.
+stages: [lint]
+eslint:
+  stage: lint
+  image: node:20-alpine
+  script:
+    - npm ci
+    - npx eslint .

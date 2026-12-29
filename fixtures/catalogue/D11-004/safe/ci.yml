@@ -1,0 +1,9 @@
+# catalogue D11-004, safe form: audit fails the build on high advisories.
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm audit --audit-level=high

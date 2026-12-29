@@ -1,0 +1,5 @@
+# catalogue D11-056, safe form: one reviewed build allowlist entry.
+packages:
+  - "apps/*"
+onlyBuiltDependencies:
+  - esbuild

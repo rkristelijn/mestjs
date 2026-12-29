@@ -1,0 +1,9 @@
+# catalogue D11-061, safe form: install runs through the Socket firewall wrapper.
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sfw npm ci
+      - run: npm run build

@@ -1,0 +1,6 @@
+// catalogue D04-053, safe form: autoincrement only as internal key, public uuid.
+model Invoice {
+  id       Int    @id @default(autoincrement())
+  publicId String @unique @default(uuid())
+  amount   Int
+}

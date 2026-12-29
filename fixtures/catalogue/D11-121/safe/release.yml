@@ -1,0 +1,12 @@
+# catalogue D11-121, safe form: short-lived OIDC identity, no stored npm token.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm publish --provenance
