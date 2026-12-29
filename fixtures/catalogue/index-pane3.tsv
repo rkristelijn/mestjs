@@ -1,0 +1,21 @@
+cid	class	cwe	title	expect
+D01-037	C03	CWE-78	spawn and spawnSync without shell option	KEUR-NODE-031 KEUR-NODE-031b
+D01-082	C08	CWE-1336	No templates compiled from untrusted strings	KEUR-NODE-032
+D01-091	C15	CWE-611	XML parsers do not resolve external entities or DTDs	KEUR-NODE-033
+D01-092	C15	CWE-611	libxmljs parseXml without noent true on request data	KEUR-NODE-033
+D01-094	C15	CWE-611	xml2json toJson not used on request data	KEUR-NODE-033
+D02-013	C06	CWE-22	Archive entry names validated	KEUR-NODE-030 KEUR-NODE-030b KEUR-NODE-016
+D10-012	C43	CWE-409	Archive extraction limits and path checks	KEUR-NODE-030 KEUR-NODE-030b KEUR-NODE-016 KEUR-NODE-017
+D01-042	C03	CWE-88	git not run with request data as options or a non-literal clone URL	KEUR-NODE-034
+KEUR-NODE-030	C06	CWE-22	Archive entry name written without a containment check (zip slip)	KEUR-NODE-030 KEUR-NODE-030b
+KEUR-NODE-031	C03	CWE-78	Process spawned through a shell	KEUR-NODE-031 KEUR-NODE-031b
+KEUR-NODE-032	C08	CWE-1336	Template compiled from request data (JS engines)	KEUR-NODE-032
+KEUR-NODE-035	C06	CWE-22	Glob pattern built from request data	KEUR-NODE-035
+KEUR-NODE-036	C43	CWE-770	WebSocket server without maxPayload	KEUR-NODE-036
+KEUR-NODE-037	C07	CWE-79	Sanitizer allow-list switched off or widened	KEUR-NODE-037
+NJS-SEC-011	C24	CWE-918	Next.js image optimizer allows any remote host	NJS-SEC-011
+KEUR-NODE-018	C24	CWE-918	URL built from request data then fetched by the server	KEUR-NODE-018
+KEUR-NODE-019	C27	CWE-204	Login or reset message reveals whether the account exists	KEUR-NODE-019
+EX-SEC-022	C35	CWE-209	Error object or stack trace sent to the client	EX-SEC-022
+BE-SEC-034	C13	CWE-1333	Nested quantifier on a character class (ReDoS)	BE-SEC-034
+BE-SEC-010	C02	CWE-943	MongoDB $where built with a template literal	BE-SEC-010
